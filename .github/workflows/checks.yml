@@ -45,7 +45,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m pip install numpy==2.5.4 scipy==1.18.1 python-flint==0.9.0
-      - run: ./run_and_check.sh "NEGATIVE: PROVED" python3 certificate.py add
+      - run: |
+          ./run_and_check.sh "NEGATIVE: PROVED" python3 certificate.py add
   checks:
     name: ${{ matrix.cmd }}
     runs-on: ubuntu-latest
