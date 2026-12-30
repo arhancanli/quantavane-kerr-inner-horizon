@@ -1,0 +1,533 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\om}{\omega}\newcommand{\Om}{\Omega}\newcommand{\ka}{\kappa}\newcommand{\La}{\Lambda}\newcommand{\la}{\lambda}
+\newcommand{\Am}{\mathsf a}\newcommand{\dd}{\,d}\newcommand{\cj}[1]{\overline{#1}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\csch}{\operatorname{csch}}\newcommand{\arsinh}{\operatorname{arsinh}}\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\UU}{\mathsf U}\newcommand{\DD}{\mathsf D}\newcommand{\CC}{\mathsf C}\newcommand{\cD}{\mathcal D}\newcommand{\cM}{\mathcal M}\newcommand{\cR}{\mathcal R}\newcommand{\cV}{\mathcal V}
+\newcommand{\ev}[1]{\langle #1\rangle}\newcommand{\I}{\mathrm I}\newcommand{\II}{\mathrm{II}}
+\emergencystretch=2.5em\setlength{\parskip}{1pt}
+\title{\vspace{-1.6cm}\Large The quantum energy flux at the inner horizon of Kerr black holes on the rotation axis:\\ a short form of the mode sum, both ends of the spin range, and finitely many zeros\vspace{-.2cm}}
+\author{Arhan Canli\\[1pt]\small Quantavane, \texttt{arhan@quantavane.com}}
+\date{\small Preprint, version 1.0, 30 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\vspace{-.6cm}
+\begin{abstract}\noindent
+For a free massless scalar field on a Kerr black hole of mass $M$ and spin $a$, Zilberman, Casals, Ori and Ottewill found a sum over modes, $K$, for the coefficient of the singularity $V^{-2}$ of the ingoing energy flux at the inner horizon $V=0$ in the Unruh state, and evaluated it numerically. We study $K$ on the rotation axis. Each term equals $2\om\tau_l\bigl(|R_{2,l}|^2-1/(e^{2\pi\om/\ka_-}-1)\bigr)$, with the absorption probability $\tau_l$ of the exterior and the reflection coefficient $R_{2,l}$ of the region between the horizons. We prove that the sum converges absolutely, that $K$ is real-analytic in $0<a<M$, that $K=-\ka_-^4(1+o(1))/(480\pi^2)$ as $a\to M$, a law stated by McMaken, and that $a^7K\to C_0M^3$ as $a\to0$ with an explicit integral $C_0$; with computer assistance (ball arithmetic), $C_0<0$. So $K$ is negative near both ends of the spin range and has only finitely many zeros. Numerically, without error bounds, there are two, near $a/M=0.20$ and $0.862$, with $K>0$ between them; both changes of sign were seen before. These results use no other preprint. Given preprints of H\"afner and Klein on the Unruh state and of G\'erard on thermal states, and two lemmas of our preprint on Kerr--de Sitter holes, we also prove $\ev{T_{VV}}=(K+o(1))/(\ka_-V)^2$ on the axis for all $0<a<M$. The field is a test field, and no back-reaction is computed.
+\end{abstract}
+
+\noindent\textbf{(A) Proved without another preprint:} Theorems \ref{main} to \ref{T5}, statements about the number $K$ of \eqref{Kaxis}. The proofs are by hand, except for one inequality, $C_0<0$ (Theorem \ref{T5}(b)), which is proved with computer assistance: ball arithmetic, with programs in the repository. Without that inequality the following would remain: Theorems \ref{T1}, \ref{T2}, \ref{T4}, \ref{T3}, \ref{T5}(a), $K<0$ near $a=M$, isolated zeros, and finitely many zeros in $[a_1,M)$ for each $a_1>0$.
+
+\noindent\textbf{(B) Proved given other work:} Theorem \ref{T6}, on $\ev{T_{VV}}$ in the Unruh state on the axis. It uses: D.~H\"afner and C.~Klein, arXiv:2602.09796 \cite{HaK} (the Unruh state exists and is Hadamard for all $0<a<M$; decay estimates), a preprint that rests on P.~Millet, arXiv:2302.06946 \cite{Mil}; C.~G\'erard, arXiv:1806.07645v2, Theorem 9.7 \cite{Ger} (thermal Hadamard states); and Lemmas 7 and 8 of our own preprint \cite{KdS}, version 1.0 of 30 December 2026 (a comparison state and its mode sum). If one of these were wrong, Theorem \ref{T6} would be open and (A) would stay.
+
+\noindent\textbf{(C) Numerical, without error bounds:} the value $C_0=-1.085\cdot10^{-4}$, all values of $K$ at a given spin, the sign $K>0$ at intermediate spins, and with it both changes of sign (Section \ref{num}). No theorem uses them.
+
+\noindent\textbf{Not claimed:} that $K\ne0$ for every spin; that $K$ has a zero; the number or the position of zeros; a sign of $K$ at any given spin; anything away from the axis except Theorem \ref{T1}; other states, other fields, curvature coupling. \emph{The back-reaction on the metric is not computed, and nothing is said about cosmic censorship or about the final state of the interior.} The proofs were read only inside the project.
+
+\noindent\textbf{Credits.} \emph{N.~Zilberman, M.~Casals, A.~Ori and A.~C.~Ottewill} \cite{ZCOO} (arXiv:2203.08502) found the formula for $K$, computed it, and found the change of sign at $a/M\approx0.862$, the exponential convergence and the power $(1-a^2/M^2)^2$ near extremality. \emph{T.~McMaken} \cite{McM} (arXiv:2405.13221) computed the fluxes for $0.15\le a/M\le0.997$, saw the second change of sign at slow spin, named the behaviour as $a\to0$ as open, and gave the near-extremal law in absolute value, for a flux that is negative there. \emph{N.~Zilberman and A.~Ori} \cite{ZO} (arXiv:2105.06521) had derived the same law, $\ev{T_{vv}}\simeq-\ka_-^4/(480\pi^2)$, for the near-extremal charged hole. \emph{S.~Hollands, R.~M.~Wald and J.~Zahn} \cite{HWZ} (arXiv:1912.06047) introduced the method: the singularity $V^{-2}$, and a comparison state that is regular at the inner horizon. \emph{T.~McMaken and A.~J.~S.~Hamilton} \cite{MH2} studied the effective temperatures of the radiation inside rotating holes. \emph{D.~H\"afner and C.~Klein} \cite{HaK} constructed the Unruh state on every subextremal Kerr hole and proved that it is Hadamard; \emph{C.~G\'erard} \cite{Ger} constructed the thermal states that we use for comparison. The proofs follow the scheme of our papers \cite{KdS,P} on holes with a positive cosmological constant.
+
+\section{The question and the results}\label{intro}
+Units $G=c=\hbar=1$. The Kerr hole has mass $M$ and spin $0<a<M$; $r_\pm=M\pm(M^2-a^2)^{1/2}$, $\Delta=(r-r_+)(r-r_-)$, $A(r)=r^2+a^2$, $A_\pm=A(r_\pm)=2Mr_\pm$, $\rho^2=r^2+a^2\cos^2\theta$,
+\[\ka_\pm=\frac{r_+-r_-}{2A_\pm},\qquad\Om_\pm=\frac a{A_\pm},\qquad\om_\pm=\om-m\Om_\pm,\qquad x=\frac{\pi\om_-}{\ka_-},\quad y=\frac{\pi\om_+}{\ka_+},\qquad\frac{dr_*}{dr}=\frac A\Delta .\]
+$\Phi$ is a real scalar field with $\Box\Phi=0$ and $T_{ab}=\partial_a\Phi\partial_b\Phi-\frac12g_{ab}\partial^c\Phi\partial_c\Phi$. The function $e^{-i\om t+im\varphi}S(\theta)X(r)$ solves the wave equation if
+\begin{gather}
+-\frac1{\sin\theta}(\sin\theta\,S')'+\frac{(m-a\om\sin^2\theta)^2}{\sin^2\theta}S=ES,\label{ang}\\
+X_{ss}=\Pi X,\qquad\frac d{ds}=\Delta\frac d{dr},\qquad\Pi=E\Delta-(\om A-am)^2 .\label{rad}
+\end{gather}
+$S_{lm}$, $l\ge|m|$, are the regular solutions of \eqref{ang} with $\int_0^\pi S_{lm}^2\sin\theta\dd\theta=1$, and $E_{lm}(\om)$ are the eigenvalues in increasing order. Let $u_j^\pm$, $j\in\{+,-\}$, be the solution of \eqref{rad} that equals $A_j^{-1/2}e^{\pm i\om_jr_*}$ at $r_j$, and, for $\om>0$, $u_\infty^+=r^{-1}e^{i\om r_*}(1+O(1/r))$ at $+\infty$. The coefficients of the exterior $(r_+,\infty)$ and of the interior $(r_-,r_+)$ are defined by
+\begin{equation}\label{scat}
+\psi:=u_+^++Ru_+^-=Tu_\infty^+,\qquad u_+^-=T_2u_-^-+R_2u_-^+,\qquad\tau:=1-|R|^2 .
+\end{equation}
+The number studied is \cite[eqs.~(7), (10), (12)]{ZCOO}
+\begin{gather}
+K(\theta)=\frac1{8\pi^2A_-}\sum_{l,m}\int_0^\infty e_{lm}(\om)\,S_{lm}(\theta;\om)^2\dd\om,\label{K}\\
+e_{lm}=\frac{\om_-^2}{\om_+}\Bigl\{\coth y\,\bigl(|R_2|^2+|R|^2|T_2|^2\bigr)+2\csch y\,\re(RT_2R_2)+\tau|T_2|^2\Bigr\}-\om_-\coth x .\label{e}
+\end{gather}
+On the axis $S_{lm}=0$ for $m\ne0$; there we write $K=K(0)$, $E_l=E_{l0}$, $S_l=S_{l0}$, and $\om_\pm=\om$.
+\begin{theorem}[main result]\label{main}
+On the rotation axis $K$ is a real-analytic function of $a\in(0,M)$. There are $0<a_0<a_*<M$ with $K<0$ on $(0,a_0)$ and on $(a_*,M)$. So $K$ has only finitely many zeros in $(0,M)$, and their number, counted with multiplicity, is even (it may be zero).
+\end{theorem}
+\emph{Proof.} This follows from Theorems \ref{T4}, \ref{T3} and \ref{T5}: $K$ is analytic and not identically zero, and all zeros lie in the compact interval $[a_0,a_*]$. The signs at the two ends agree. \qed
+
+$a_0$ and $a_*$ are not computed. If $K>0$ at one spin, which we see numerically, then $K$ changes sign at least twice.
+\begin{theorem}[closed form]\label{T1}
+Let $n(q)=(e^{2\pi q/\ka_-}-1)^{-1}$. If $0<a<M$, $l\ge|m|$, $\om>0$, $\om_\pm\ne0$ and $u_+^-$, $u_\infty^+$ are linearly independent, then
+\begin{equation}\label{closed}
+e_{lm}(\om)=2\om_-\tau\Bigl\{\frac{\om_-}{\om_+}|R_2|^2-n(\om_-)\Bigr\}.
+\end{equation}
+\end{theorem}
+For $m=0$ and $\om>0$ the hypotheses always hold, and $0<\tau\le1$. So
+\begin{equation}\label{Kaxis}
+K=\frac1{4\pi^2A_-}\sum_{l\ge0}\int_0^\infty S_l(0;\om)^2\,\om\,\tau_l\Bigl(|R_{2,l}|^2-\frac1{e^{2\pi\om/\ka_-}-1}\Bigr)\dd\om .
+\end{equation}
+The phase of $R$ has disappeared. The first term is non-negative and comes from the scattering between the horizons; the second is a thermal flux at the temperature $\ka_-/2\pi$ of the inner horizon, weighted with the absorption probability of the exterior.
+\begin{theorem}[convergence]\label{T2}
+For every compact subset of $(0,M)$ there are $C,c>0$ such that the integrand of the $l$-th term of \eqref{Kaxis} is at most $C\om^{1/2}e^{-c(l+\om)}$ in absolute value. So the sum converges absolutely, and $K$ is continuous in $a$.
+\end{theorem}
+\begin{theorem}[analyticity]\label{T4}
+$a\mapsto K$ is real-analytic on $(0,M)$.
+\end{theorem}
+\begin{theorem}[near extremality]\label{T3}
+As $a\to M$, $K=-\dfrac{\ka_-^4}{480\pi^2}(1+o(1))=-\dfrac{(1-a^2/M^2)^2}{7680\pi^2M^4}(1+o(1))$.
+\end{theorem}
+\begin{theorem}[small spin]\label{T5}
+\textup{(a)} As $a\to0$, $a^7K\to C_0M^3$ with the absolutely convergent expression
+\begin{equation}\label{C0}
+C_0=\frac4{\pi^2}\int_0^\infty W^2\sum_{n=0}^\infty g_n(W)\dd W,\qquad g_n(W)=|\cR_n(W)|^2-\frac1{e^{4\pi W}-1}.
+\end{equation}
+Here $\cR_n(W)$ is the coefficient of $\varrho^{-iW}$ at $\varrho=0$ of the solution of
+\begin{equation}\label{limiteq}
+\varrho(\varrho X')'+\bigl[(4n+2)W\varrho+W^2(1+\varrho^2)^2\bigr]X=0,\qquad X=\varrho^{-1}e^{iW(\ln\varrho+\varrho^2/2)}(1+o(1))\quad(\varrho\to\infty).
+\end{equation}
+\textup{(b)} \textup{[with computer assistance]} $C_0<0$; more precisely, $C_0\le-9.3\cdot10^{-5}$.
+\end{theorem}
+
+\emph{The stress tensor.} Let $\I$ be the exterior, $\II$ the interior $r_-<r<r_+$, $\cM=\I\cup\II$ with the future event horizon between them, $v=t+r_*$ and $V=-e^{-\ka_-v}$, which vanishes at the ingoing inner horizon; $U<0$ is the other Kruskal coordinate there. The Unruh state is the state of \cite[Definition 9.7]{HaK} for spin $0$: vacuum with respect to the affine parameter of the past event horizon and with respect to $t$ at past null infinity.
+\begin{theorem}[from $K$ to the stress tensor; given {\cite{HaK}, \cite{Ger} and \cite[Lemmas 7, 8]{KdS}}]\label{T6}
+Let $0<a<M$. In the Unruh state, on the rotation axis,
+\begin{equation}\label{TVV}
+\ev{T_{VV}}=\frac{K+o(1)}{\ka_-^2V^2}\qquad(V\to0^-),
+\end{equation}
+uniformly for $U$ in compact subsets of $(-\infty,0)$.
+\end{theorem}
+So, given these sources, $\ev{T_{VV}}$ is singular like $V^{-2}$ on the axis for all spins except at most finitely many. The theorem is about one state. For a positive cosmological constant the coefficient does not depend on the state, because waves decay exponentially \cite{HWZ,HK}; in Kerr they decay only like powers, and we make no statement on other states.
+
+\emph{What was known.} The formula \eqref{K}, numbers for it and the change of sign at $0.862$ are in \cite{ZCOO}. Theorem \ref{T3} proves, with all $l$ and all $\om$, a law that is stated in \cite{McM} from the asymptotics of the scattering coefficients, and that was derived for the charged hole in \cite{ZO}. The flux at slow spin is computed in \cite{McM} down to $a/M=0.15$, with the second change of sign, and it is said there that for $a/M<0.15$ it ``could be either positive or negative''; Theorem \ref{T5} gives the rate and the sign of the limit. M.~Alberti, N.~Zilberman, M.~Casals and A.~C.~Ottewill \cite{ACZO} study, for non-minimal coupling too, how the fluxes and $\ev{\Phi^2}$ approach the inner horizon on the axis of Kerr: ringing, then inverse powers of $r_*$. They find that the limits of the fluxes do not depend on the coupling. For a massive scalar field on the charged hole M.~Casals, L.~Pisani and P.~Taylor \cite{CPT} (we know only the abstract) find that the ingoing flux in general diverges like $V^{-2}$ as well.
+
+\emph{Conventions.} From here on $M=1$, $\eps=(1-a^2)^{1/2}$, $r_\pm=1\pm\eps$, $A_\pm=2r_\pm$, $\ka_\pm=\eps/A_\pm$. $C,c>0$ are constants that may change from line to line. $W(f,g)=fg_s-f_sg$ is constant for two solutions of \eqref{rad}, and so is the flux $\im(\cj XX_s)$ on real intervals; the flux of $u_j^\pm$ is $\pm\om_j$, that of $u_\infty^+$ is $\om$. We put
+\begin{equation}\label{Am}
+\Am:=\frac{\om_+}T=\frac{W(u_+^-,u_\infty^+)}{2i},\qquad\tau=\frac{\om\,\om_+}{|\Am|^2},\qquad|T_2|^2-|R_2|^2=\frac{\om_+}{\om_-}.
+\end{equation}
+For $m=0$, $\om>0$ this gives $|\Am|\ge\om$. In the finite $r$-plane the only singular points of \eqref{rad} are $r_+$ and $r_-$; $r=0$ is regular.
+
+\section{The closed form: Theorem \ref{T1}}\label{sclosed}
+Continue $\psi$ from $r>r_+$ through the upper half plane to $r<r_-$. There are no other finite singular points, so the path may be a large half circle. $u_\infty^+$ is recessive in the direction $r\to+i\infty$, so $u_\infty^+=r^{-1}e^{i\om r_*}(1+O(1/r))$ holds uniformly in closed subsectors of $|\arg r-\frac\pi2|<\frac{3\pi}2$ \cite[Ch.~7, Theorem 2.2]{Olv}, in particular at $\arg r=\pi$. There $r_*=r+2\ln r+\mathrm{const}+O(1/r)$ and $\ln r=\ln|r|+i\pi$, so $|e^{i\om r_*}|^2\to e^{-4\pi\om}$. As $y-x=4\pi\om$ (because $(A_+-A_-)/\eps=4$ and $\Om_+/\ka_+=\Om_-/\ka_-$), the flux of the continued $\psi$ on $(-\infty,r_-)$ is
+\begin{equation}\label{JU}
+J=\om|T|^2e^{-4\pi\om}=\om_+\tau e^{x-y}.
+\end{equation}
+Passing $r_+$ through the upper half plane multiplies $u_+^\pm$ by $e^{\mp y/2}$, and passing $r_-$ multiplies $u_-^\pm$ by $e^{\pm x/2}$. As $u_+^+=\cj{T_2}u_-^++\cj{R_2}u_-^-$, the continuation is $a_\UU u_-^-+b_\UU u_-^+$ on $(r_-,r_+)$ with
+\[a_\UU=e^{-y/2}\cj{R_2}+e^{y/2}RT_2,\qquad b_\UU=e^{-y/2}\cj{T_2}+e^{y/2}RR_2,\qquad|b_\UU|^2-|a_\UU|^2=\frac{\om_+}{\om_-}\bigl(e^{-y}-|R|^2e^y\bigr),\]
+and $J=\om_-(|b_\UU|^2e^x-|a_\UU|^2e^{-x})$. Eliminating $b_\UU$ and inserting \eqref{JU} and $\tau=1-|R|^2$ we get
+\begin{equation}\label{aU}
+|a_\UU|^2=\frac{\om_+}{\om_-}\,|R|^2\,\frac{e^x\sinh y}{\sinh x}.
+\end{equation}
+Expanding $|a_\UU|^2$, this is
+\begin{equation}\label{cross}
+2\re(RT_2R_2)=e^{-y}\Bigl[\frac{\om_+}{\om_-}|R|^2e^{x+y}\frac{\sinh y}{\sinh x}-|R_2|^2-e^{2y}|R|^2|T_2|^2\Bigr].
+\end{equation}
+Insert this in \eqref{e}. With $\coth y-e^{-y}\csch y=1$, $\coth y-e^y\csch y=-1$ and $e^x\csch x=1+\coth x$ the brace in \eqref{e} becomes
+\[|R_2|^2-|R|^2|T_2|^2+\frac{\om_+}{\om_-}|R|^2(1+\coth x)+\tau|T_2|^2=2\tau|T_2|^2-\frac{\om_+}{\om_-}\tau(1+\coth x)+\frac{\om_+}{\om_-}\coth x ,\]
+where we used $|R|^2=1-\tau$ and $|R_2|^2=|T_2|^2-\om_+/\om_-$. So
+\[e_{lm}=\om_-\tau\Bigl\{2\frac{\om_-}{\om_+}|T_2|^2-1-\coth x\Bigr\}=\om_-\tau\Bigl\{2\frac{\om_-}{\om_+}|R_2|^2+1-\coth x\Bigr\},\]
+and $1-\coth x=-2n(\om_-)$. \qed
+
+For later use let $m=0$ and let $a_\DD=e^{y/2}\cj{R_2}+e^{-y/2}RT_2$ be the coefficient of $u_-^-$ for the path through the lower half plane. With \eqref{cross}, $|T_2|^2=1+|R_2|^2$ and $|R|^2=1-\tau$,
+\begin{equation}\label{aD}
+|a_\DD|^2=\sinh y\Bigl\{2\tau|R_2|^2+(1-\tau)\frac{e^{-x}}{\sinh x}\Bigr\}.
+\end{equation}
+\begin{remark}
+The algebra holds as well for a neutral massless field on a Reissner--Nordstr\"om hole ($A=r^2$, $m=0$): there too $1/\ka_+-1/\ka_-=4M$, and $r_+,r_-$ are the only finite singular points.
+\end{remark}
+
+\section{Lemmas for $m=0$, and convergence: Theorem \ref{T2}}\label{lem}
+In the rest of the paper $m=0$. We use $l(l+1)\le E_l\le l(l+1)+a^2\om^2$, $E_0\le\frac23a^2\om^2$ (test function $1$), $S_l(0)^2\le C(1+l+\om)^4$ (Sobolev), $S_0(0)^2=\frac12+O(\om^2)$. The function $\Phi=A^{1/2}X$ satisfies, with $'=d/dr_*$,
+\begin{equation}\label{V}
+\Phi''=(V-\om^2)\Phi,\qquad V=f(E+v_1),\quad f=\frac\Delta{A^2},\quad v_1=\frac{2r(r^2-a^2)+a^2\Delta}{A^2},\qquad0\le v_1\le\frac Cr\ (r\ge r_+).
+\end{equation}
+$f$ has exactly one critical point $r_m$ in $(r_+,\infty)$, a non-degenerate maximum: its position solves $r^3-3r^2+a^2r+a^2=0$, and this cubic is negative at $1$ and convex beyond. On $r\ge r_+$ all of this is uniform for $0<a<1$, also as $a\to0$ and $a\to1$, except where $\eps$ is written.
+\begin{lemma}[level curves]\label{LG}
+Let $X_{ss}=-QX$ with $Q$ holomorphic, let $\Gamma$ be a curve without zeros of $Q$, $\mathcal S=\int Q^{1/2}ds$, and let $\im\mathcal S$ vary by at most $1$ on $\Gamma$. Put $\cV=\int_\Gamma|Q^{-1/4}(Q^{-1/4})_{ss}||ds|$. The solution with $Q^{1/4}X\sim e^{i\mathcal S}$ at one end of $\Gamma$ satisfies $Q^{1/4}X=e^{i\mathcal S}(1+\eta_1)$, $(Q^{1/4}X)_{\mathcal S}=ie^{i\mathcal S}(1+\eta_2)$ on $\Gamma$ with $|\eta_1|+|\eta_2|\le C(e^{C\cV}-1)$. The same holds with $-i$ in place of $i$.
+\end{lemma}
+\emph{Proof.} $Y=Q^{1/4}X$ satisfies $Y_{\mathcal S\mathcal S}+(1+\hat q)Y=0$ with $\int_\Gamma|\hat q||d\mathcal S|=\cV$. In the Volterra equation the kernel $\sin(\mathcal S-\mathcal S')$ is bounded on $\Gamma$. \qed
+\begin{lemma}[interior]\label{int}
+Let $a\in[a_1,1)$ with fixed $a_1>0$, and $\nu=2\om/\eps$; the constants depend on $a_1$ only. \textup{(i)} $|R_2|^2\le C(1+E/\nu^2)$. \textup{(ii)} For every $\delta>0$ there are $C,c$ with $|R_2|^2\le Ce^{-c(\nu+\sqrt E)}$ if $\nu\ge\delta\sqrt E$ and $\nu\ge\delta$. \textup{(iii)} For $l=0$, as $\eps\to0$ and $\om\ln^2(1/\eps)\to0$: $|R_2|^2=O((\eps^2+\om^2)\ln^2(1/\eps))$.
+\end{lemma}
+\emph{Proof.} Let $\xi=(r-1)/\eps\in(-1,1)$, so $\Delta=-\eps^2(1-\xi^2)$, and $d/dz=\eps^{-1}d/ds=-(1-\xi^2)d/d\xi$. Then $X_{zz}=-QX$ with $Q=-\Pi/\eps^2=E(1-\xi^2)+(\om A/\eps)^2>0$. The end $z\to-\infty$ is $r_+$, $z\to+\infty$ is $r_-$.
+(i) For $\mathsf e=|X_z|^2+Q|X|^2$ we have $\mathsf e_z=Q_z|X|^2$. The second term of $Q$ decreases in $z$; the first increases only for $\xi>0$. So $\int(Q_z)_+/Q\,dz\le\ln(1+CE/\nu^2)$. At the ends $\mathsf e=2\om^2A_+/\eps^2$ and $2(\om^2A_-/\eps^2)(|T_2|^2+|R_2|^2)$, which gives (i).
+(ii) Let $N=\nu+\sqrt E$. $q=Q/N^2$ is a polynomial in $\xi$ with parameters $(\eps,\nu/N,E/N^2)$ in a compact set, $\eps=0$ included, and positive on $[-1,1]$. With $G=\ln((1+\xi)/(1-\xi))$ and $\phi=\int q^{1/2}(1-\xi^2)^{-1}d\xi$, $d\phi/dG=q^{1/2}/2$ is holomorphic and non-zero near $[-1,1]$ as a function of $\xi$. So for small $h_1>0$ the set $\im\phi=h_1$ is a curve in the upper half plane from $\xi=1$ to $\xi=-1$, with $\im G$ comparable to $h_1$, and $\cV\le C/N$. As $N\phi=-\om r_*+\mathrm{const}+o(1)$ at both ends, $u_+^-$ is the wave $e^{iN\phi}$ and has modulus $A_+^{-1/2}e^{-Nh_1}$ at the end $r_+$ of the curve, and $u_-^+$ has modulus $A_-^{-1/2}e^{Nh_1}$ at the end $r_-$. By Lemma \ref{LG} $|R_2|\le Ce^{-2Nh_1}$.
+(iii) Write $u_+^-=A_+^{-1/2}e^{-i\om r_*}g$, $g(r_+)=1$. Then $(\Delta g'-2i\om Ag)'=(E-2i\om r)g$ (here $'=d/dr$), so
+\begin{equation}\label{g}
+\Delta g'=2i\om(Ag-A_+)+\int_{r_+}^r(E-2i\om\varrho)g\dd\varrho .
+\end{equation}
+At $r_-$ $g$ becomes $(A_+/A_-)^{1/2}(T_2+R_2e^{2i\om r_*})$ and $\Delta g'-2i\om Ag\to-2i\om(A_+A_-)^{1/2}T_2$, hence
+\begin{equation}\label{T2f}
+(A_+A_-)^{1/2}T_2=A_+-\int_{r_-}^{r_+}\Bigl(r+\frac{iE}{2\om}\Bigr)g\dd r .
+\end{equation}
+$\int r\,dr=2\eps$, $A_+-2\eps=2$, $A_+A_-=4(1-\eps^2)$. By \eqref{g} with the integrating factor $e^{-2i\om r_*}$, $|g-1|\le C\om\ln(1/\eps)$ where $r-r_-\ge\eps^{10}$; below, $|g|\le C$ by the energy $\mathsf e$. As $E\le\om^2$, $|T_2|^2=|2+O(\eps\om\ln(1/\eps))|^2/(4(1-\eps^2))=1+O((\eps^2+\om^2)\ln^2(1/\eps))$, and $|R_2|^2=|T_2|^2-1$. \qed
+\begin{lemma}[$l=0$, low frequency]\label{low}
+$\tau_0=4A_+\om^2(1+o(1))$ when $\om\ln(2/\eps)\to0$, uniformly for $a\in(0,1)$.
+\end{lemma}
+\emph{Proof.} For $v=g-1$, \eqref{g} reads $\Delta v'-2i\om Av=(i\om(r+r_+)+E)(r-r_+)+\int_{r_+}^r(E-2i\om\varrho)v\dd\varrho$. The integrating factor has modulus $1$ and $(r-r_+)/\Delta=1/(r-r_-)$. So $|v|\le C_R\,\om\ln(2/\eps)$ and $|X_s|\le C_R\,\om$ on $[r_+,R]$ for $X=u_+^-$. For $\Phi_\infty=A^{1/2}u_\infty^+$ we have $V\le C/r^3+C\om^2/r^2$, and the Volterra equation with kernel $|\sin(\om(t-r_*))/\om|\le\min(t-r_*,1/\om)$ gives for $r\ge R$ $|\Phi_\infty-e^{i\om r_*}|\le C/R+C\om^2\ln(1/\om)$ and $\Phi_\infty'=O(\om+R^{-2})$. So $(u_\infty^+)_s=A^{1/2}\Phi_\infty'-r\Delta A^{-3/2}\Phi_\infty=-e^{i\om r_*}+O(1/R)+O_R(\om)$ at $R$, and $|W(u_+^-,u_\infty^+)|=A_+^{-1/2}(1+O(1/R)+o_R(1))$. Let first $\om\ln(2/\eps)\to0$, then $R\to\infty$, and use $\tau_0=4\om^2/|W|^2$. \qed
+\begin{lemma}[barrier]\label{bar}
+For every $\eta\in(0,1)$ there are $C,C_2,C_3$, uniform for $a\in(0,1)$, with
+\[\tau_l(\om)\le C\Bigl(\frac{C_2\om}{\sqrt E}\Bigr)^{2\sqrt{(1-\eta)E}}\qquad\text{for }l\ge1,\ 0<\om\le\sqrt E/C_3 .\]
+\end{lemma}
+As $E\ge2$, the exponent is at least $2.7$ for small $\eta$, which we fix.
+
+\emph{Proof.} Let $\Phi_+=A^{1/2}u_+^-$, $h_1=|\Phi_+|$, $b_1=\re(\cj{\Phi_+}\Phi_+')$, $h_2=|\Phi_\infty|$, $b_2=-\re(\cj{\Phi_\infty}\Phi_\infty')$. Note that $W(X_1,X_2)=\Phi_1\Phi_2'-\Phi_1'\Phi_2$ for $\Phi_i=A^{1/2}X_i$. If $b_1,b_2>0$ at a point, then $|W|\ge h_1h_2(b_1/h_1^2+b_2/h_2^2)\ge2\sqrt{b_1b_2}$ there, so
+\begin{equation}\label{b1b2}
+\tau=4\om^2/|W|^2\le\om^2/(b_1b_2).
+\end{equation}
+Where $V>\om^2$, $b_1'=|\Phi_+'|^2+(V-\om^2)|\Phi_+|^2\ge2(V-\om^2)^{1/2}(b_1^2+\om^2)^{1/2}$, because $|\Phi_+\Phi_+'|^2=b_1^2+\om^2$. So $\arsinh(b_1/\om)$ grows to the right at least at the rate $2(V-\om^2)^{1/2}$, and $\arsinh(b_2/\om)$ grows in the same way to the left.
+\emph{Start on the right.} On $r\ge C\sqrt E/\om$ we have $V\le\om^2/4$, and $|\Phi_\infty'|^2+(\om^2-V)|\Phi_\infty|^2$, which is $2\om^2$ at $+\infty$, changes by a bounded factor. From there to $r_3=c\sqrt E/\om$, where $V\ge2\om^2$, $|\Phi_\infty'|^2+\om^2|\Phi_\infty|^2$ grows at most by $e^{C\sqrt E}$ (rate $C\om$, length $C\sqrt E/\om$). So $\arsinh(|b_2|/\om)\le C\sqrt E+C$ at $r_3$.
+\emph{Start on the left.} The same estimate holds between $r_+$ and the point with $Ef=2\om^2$: $f$ increases on $(r_+,r_m)$, and $dr_*=A\,d(\ln f)/(\Delta'-4r\Delta/A)$ with $\Delta'=2(\Delta+\eps^2)^{1/2}\ge2\Delta^{1/2}$. So the $r_*$-length of the set where $f$ is between $\om^2/(4E+C)$ and $2\om^2/E$ is at most $C\sqrt E/\om$, also as $\eps\to0$.
+\emph{Growth.} $V-\om^2\ge(1-\eta)E/r^2$ on $R_1\le r\le\eta'r_3$. At the geometric mean of $R_1$ and $\eta'r_3$ both functions $\arsinh(b_i/\om)$ are at least $\sqrt{(1-\eta)E}\ln(\sqrt E/C\om)-C\sqrt E-C$, which is positive for large $C_3$. Insert this in \eqref{b1b2}. \qed
+
+\emph{Proof of Theorem \ref{T2}.} Let $a$ be in a compact subset of $(0,1)$ and $\mathsf t_l=2\om\tau_l(|R_2|^2-n)$. By Lemma \ref{int}(i) $\om^2|R_2|^2\le C(\om^2+E)$; also $\om n\le\ka_-/2\pi$, and $n\le Ce^{-c\om}$ for $\om\ge1$. (a) For $\om\ge\sqrt E/C_3$ and $l+\om$ large use $\tau\le1$ and Lemma \ref{int}(ii). (b) For $l\ge1$ and $\om\le\sqrt E/C_3$ Lemma \ref{bar} gives $\tau_l/\om\le C\om^{1.7}e^{-cl}$. (c) For $l=0$ and small $\om$ $\tau_0/\om=O(\om)$ by Lemma \ref{low}, and $\om^2|R_2|^2+\om^2n=O(\om)$. (d) The rest is a compact set of $(\om,a)$ and finitely many $l$, where $\mathsf t_l$ is continuous. The factor $S_l(0)^2$ grows at most like a power and is absorbed. \qed
+
+\section{Near extremality: Theorem \ref{T3}}\label{near}
+Write $4\pi^2A_-K=\mathsf P-\mathsf N$ with $\mathsf P=\sum_l\int S_l(0)^2\om\tau_l|R_2|^2d\om$ and $\mathsf N=\sum_l\int S_l(0)^2\om\tau_ln\dd\om$. Let $a\to1$; then $\ka_-=\eps/A_-$, $A_\pm\to2$. Put $\om_*=B\eps\ln(1/\eps)$ with a large fixed $B$.
+
+\emph{$\mathsf N$, $l=0$.} On $\om\le\om_*$ $\om\ln(1/\eps)\to0$, so $\tau_0=8\om^2(1+o(1))$ uniformly (Lemma \ref{low}) and $S_0(0)^2=\frac12+o(1)$. For $\om>\om_*$ $\tau_0\le1$, and $n$ is smaller than $\eps^{cB}e^{-c\om/\eps}$. So
+\[\mathsf N_0=(1+o(1))\,4\int_0^\infty\frac{\om^3\dd\om}{e^{2\pi\om/\ka_-}-1}=(1+o(1))\frac{4\ka_-^4}{240}=(1+o(1))\frac{\ka_-^4}{60}.\]
+\emph{$\mathsf N$, $l\ge1$.} On $\om\le\sqrt E/C_3$ use $\om n\le C\eps e^{-c\om/\eps}$ and Lemma \ref{bar}: the sum over $l$ is at most $C\int\om^{2.7}\eps e^{-c\om/\eps}d\om=O(\eps^{4.7})$, plus $O(e^{-c/\eps})$ from $\om\ge c\sqrt E$. On $\om\ge\sqrt E/C_3\ge c$ there are at most $C\om$ values of $l$, and $n\le Ce^{-c\om/\eps}$: $O(e^{-c/\eps})$.
+
+\emph{$\mathsf P$, $l=0$.} On $\om\le\om_*$ $|R_2|^2=O(\eps^2\ln^4(1/\eps))$ by Lemma \ref{int}(iii) and $\tau_0\le C\om^2$: the integral is $O(\om_*^4\eps^2\ln^4(1/\eps))=O(\eps^6\ln^8(1/\eps))$. On $\om\ge\om_*$ $E_0\le\om^2\le\nu^2$, so Lemma \ref{int}(ii) gives $|R_2|^2\le Ce^{-c\nu}$, which is smaller than $\eps^{cB}e^{-c\nu/2}$.
+
+\emph{$\mathsf P$, $l\ge1$.} For $\om\ge\sqrt E/C_3$ $\nu\ge c\sqrt E/\eps$, and Lemma \ref{int}(ii) gives $O(e^{-c/\eps})$. For $\eps\sqrt E\le\om\le\sqrt E/C_3$ Lemmas \ref{int}(ii) and \ref{bar} give at most $C\sum_l\int\om^{3.7}e^{-c\om/\eps-cl}d\om=O(\eps^{4.7})$. For $\om\le\eps\sqrt E$ $|R_2|^2\le CE/\nu^2$, so $\om\tau_l|R_2|^2\le C\eps^2E\tau_l/\om$, and $\int_0^{\eps\sqrt E}\tau_l\,d\om/\om\le C(C_2\eps)^{2\sqrt{(1-\eta)E}}$; the sum over $l\ge1$ is $O(\eps^{4.7})$.
+
+Together $4\pi^2A_-K=-\frac{\ka_-^4}{60}(1+o(1))$ with $A_-\to2$, which is Theorem \ref{T3}. \qed
+
+In words: near extremality only $l=0$ and frequencies of the size of $\ka_-$ matter. The region between the nearly equal horizons hardly reflects, and what is left is minus the absorbed part (cross-section equal to the area of the horizon) of thermal radiation at the temperature $\ka_-/2\pi$.
+
+\section{Analyticity in the spin: Theorem \ref{T4}}\label{ana}
+\emph{Difficulty.} For complex $a$ the $l$-th term has poles at a complex distance $O(1/l)$ from the real spins: the exterior has waves trapped near $r_m$, and the zeros of $\Am$, which lie at a bounded distance from the real $\om$-axis at frequencies of order $l$, cross this axis when $\im a$ is of order $1/l$. So the integral over real $\om$ has no analytic extension to a disc that is uniform in $l$ without a change of the path. We change the variable of integration instead.
+
+\emph{Notation.} Let $c=a\om$; $E_l(c)$ and $S_l(0;c)^2$ do not depend on $a$. For a function $G$ of real parameters put $G^\sim(c,a)=\cj{G(\bar c,\bar a)}$. The integrand is a constant multiple of
+\[F_l(c,a)=\frac1{A_-a}\,S_l(0;c)^2\,\om\,\frac{\om^2}{\Am\Am^\sim}\bigl(R_2R_2^\sim-n(\om)\bigr),\qquad\om=\frac ca .\]
+The additive constant of $r_*$ enters $u_j^+$ and $u_j^-$ with inverse factors, so it cancels in $\Am\Am^\sim$ and in $R_2R_2^\sim$. Fix $a_0\in(0,1)$; $h>0$ is small and does not depend on $l$, and $|a-a_0|\le h$ is complex. For $l\ge1$ and real parameters put
+\[\zeta=\frac{E_l(c)f_a(r_m)}{\om^2},\qquad\mu_l(c,a)=\frac2\pi\int_{t_1}^{t_2}\bigl(E_l(c)f_a-\om^2\bigr)^{1/2}dr_* .\]
+$\zeta=1$ is the top of the barrier; $t_1,t_2$ are the turning points on both sides of $r_m$, and $\mu_l$ continues analytically through $\zeta=1$ because it is a period. $E_l(c)/c^2$ is the $l$-th eigenvalue of $-c^{-2}\Delta_{S^2}+\sin^2\theta$ on functions of $\theta$, so $\zeta$ decreases strictly in $c$.
+
+\emph{Step 1: the substitution.} For $l\ge l_0$ let $\zeta_0(t)$ be the value of $\zeta$ at $(t,a_0)$. For $|\zeta_0(t)-1|\le\eps_1$ let $c=\varphi_l(t,a)$ be the solution of
+\begin{equation}\label{sub}
+\mu_l(c,a)=\mu_l(t,a_0),
+\end{equation}
+for $|\zeta_0(t)-1|\ge2\eps_1$ let $\varphi_l(t,a)=t$, and in between a smooth convex combination of both, with weights that depend on $\zeta_0(t)$ only. By Steps 2 and 4 $\mu_l/l$ is a holomorphic function of $(c/l,a)$ near the relevant compact set, uniformly in $l$, and $\partial_c\mu_l$ is comparable to $-1$. So $\varphi_l$ is $C^1$ in $t$, holomorphic in $a$ for every $t$, $|\varphi_l-t|\le Chl$, and for real $a$ it is an increasing bijection of $(0,\infty)$. For $l<l_0$ let $\varphi_l(t,a)=t$. For real $a$
+\begin{equation}\label{subK}
+K(a)=\mathrm{const}\cdot\sum_l\int_0^\infty F_l(\varphi_l(t,a),a)\,\partial_t\varphi_l(t,a)\dd t .
+\end{equation}
+We show that the integrand is holomorphic in $a$ for every $t$ and at most $Ce^{-c(l+t)}$ for $|a-a_0|\le h$. Then \eqref{subK} is holomorphic there. Note that \eqref{sub} makes the full action $\mu_l$ real, with the factor $E_l^{1/2}$, which is complex; this is what Step 4 needs.
+
+\emph{Step 2: the angular equation, for $|\zeta_0-1|\le2\eps_1$.} As $f<1/A$, at $\zeta=1$ $E/c^2=1/(a^2f(r_m))>(r_m^2+a^2)/a^2>2$. For small $\eps_1,h$ we have $\re(E/c^2)>\frac32$, and $t/l$ lies in a compact interval. $u=(\sin\theta)^{1/2}S$ satisfies $u''+(E+\frac14+\frac1{4\sin^2\theta}-c^2\sin^2\theta)u=0$. Let $\vartheta(\theta)=\int_0^\theta(E-c^2\sin^2)^{1/2}$ and $\Theta=\vartheta(\pi/2)$. On the curve on which $\im\vartheta$ is proportional to $\re\vartheta$, with end points $0$ and $\pi/2$ ($C^1$-close to the segment), the solution with $S(0)=1$ is $\mathsf R=J_0(\vartheta)(\vartheta/(\vartheta'\sin\theta))^{1/2}(1+O(1/l))$ as long as $|\im\Theta|\le1$ \cite[Ch.~12]{Olv}. The condition of parity at $\pi/2$ is $\cos(\Theta-\frac\pi4)=O(1/l)$ or $\sin(\Theta-\frac\pi4)=O(1/l)$. $E\mapsto\Theta$ is biholomorphic on a disc of radius $cl^2$, with $d\Theta/dE$ of order $1/l$. By Rouch\'e's theorem there is, for every $c$ with $|\im c|\le hl$, exactly one eigenvalue with $|\Theta-(l+\frac12)\frac\pi2|<\frac\pi8$, and it is simple. For real $c$ it is $E_l(c)$: this is true at $c=0$, the discs are disjoint, and $E_l(c)$ is continuous as long as $E_l>\frac32c^2$. So $E_l(c)$ is holomorphic, and $\int_0^{\pi/2}\mathsf R^2\sin\theta\dd\theta=\int_0^{\pi/2}\frac{d\theta}{\pi\vartheta'}(1+O(1/l))+O(l^{-2})$ is not zero and of order $1/l$. So $S_l(0;c)^2$ is holomorphic and $O(l)$. For all other $t$ the variable $c=t$ is real, and nothing has to be continued.
+
+\emph{Step 3: the interior.} Let $N=l+|c|$ and $|\im c|\le Ch|c|$. For complex parameters near the real ones the proof of Lemma \ref{int}(ii) works on the curve $\im\phi=h_1$, which now may spiral into the end points; the Frobenius form of $u_j^\pm$ holds there. It gives $|R_2|,|R_2^\sim|\le Ce^{-cN}$, up to factors that cancel in the product, for $|c|\ge\delta l$ and $N$ large. For $|c|\le\delta l$ $|\om^2R_2R_2^\sim|+|\om n|\le C(1+N)^2$ as in Lemma \ref{int}(i), with the energy $|X_z|^2+|Q||X|^2$ on the curve from $r_+$ to $r_-$ on which $\int Q^{1/2}dz$ is real: its differential there is $|X|^2d|Q|$, and $|Q|$ is $E(1-\xi^2)+|\om A/\eps|^2$ up to a factor $1+O(h)$ of bounded variation. The Frobenius coefficients at $r_\pm$ and $n(\om)$ have poles only at $\om=\pm ik\ka_j(a)$, $k\ge1$, that is at $\arg\om=\pm\frac\pi2+O(h)$, which is outside the region used.
+
+\emph{Step 4: near the top, $|\zeta_0-1|\le\eps_1$, $l\ge l_0$.} Let $\mathsf p=f-f(r_m)/\zeta$, so that \eqref{V} is $\Phi''=(E\mathsf p+fv_1)\Phi$, and $\beta=f(r_m)(1-1/\zeta)$. Near $r_m$ let $u$ be the holomorphic coordinate with $f(r_m)-f=u^2$, $dr_*=G(u)du$, $G\ne0$, so $\mathsf p=\beta-u^2$.
+\emph{Claim: there is a function $Y$ of $u$, holomorphic in $(u,\beta,a)$ near $(0,0,a_0)$, with $\partial_uY\ne0$, $(\beta-u^2)G^2du^2=(b-Y^2)dY^2$, and $b=\frac2\pi\int_{-\sqrt\beta}^{\sqrt\beta}(\beta-u^2)^{1/2}G\dd u$ holomorphic in $\beta$, $b=G(0)\beta(1+O(\beta))$.}
+For $\beta\ne0$ define $Y$ off the segment between the turning points by equality of the integrals of $(\beta-u^2)^{1/2}Gdu$ and $(b-Y^2)^{1/2}dY$ from the turning points. Both integrands have the same period, so $Y$ is single valued on a circle $|u|=u_0$; it is holomorphic at each turning point, where both sides start like $\frac23(\cdot)^{3/2}$. So $Y$ is holomorphic in $|u|<u_0$ and, by the maximum principle, bounded there by its values on $|u|=u_0$, uniformly in $\beta$. So $\beta=0$ is a removable singularity, and there $Y^2=2\int_0^uu'G\dd u'$. This is the claim.
+$Y$ extends along the real $r_*$-line by $dY/dr_*=(\mathsf p/(b-Y^2))^{1/2}$, without zero. As a function of $r_*$, $f$ is holomorphic in $\{\re r_*<-C\}\cup\{|\im r_*|<c\}\cup\{\re r_*>C,|\arg r_*|<c\}$; for $\re r_*\to-\infty$ it is a holomorphic function of $e^{2\ka_+r_*}$. $Y^2$ grows like $|r_*|$ at both ends. With $\Phi=(dr_*/dY)^{1/2}\mathsf U$ and $z=E^{1/4}Y$ the equation becomes
+\begin{equation}\label{pcf}
+\mathsf U_{zz}+[z^2-\mu+\sigma(z)]\mathsf U=0,\qquad\mu=E^{1/2}b=\mu_l(c,a),\qquad|\sigma(z)|\le\frac C{|E|^{1/2}+|z|^2},
+\end{equation}
+because the Schwarzian derivative is $O(Y^{-2})$ and $fv_1=O(r^{-3})$, and $O(e^{2\ka_+r_*})$ on the left. As $\arg E=O(h)$, real $z$ lies in the domain. \emph{By \eqref{sub} $\mu$ is real.} So the comparison equation $\sigma=0$ is the real equation of the parabolic cylinder functions, and only $|\sigma|$ enters. Let $\mathsf U_r$ and $\mathsf U_l$ be the solutions that are outgoing at $z=+\infty$ and $z=-\infty$. In the Volterra equation on $[0,\infty)$ for $\mathsf U_r$ divided by its comparison function the kernel is at most $C(1+|t^2-\mu|^{1/2})^{-1}$, uniformly in real $\mu$ \cite{Olv75}, and
+\[\int_0^\infty\frac{dt}{(|E|^{1/2}+t^2)(1+|t^2-\mu|^{1/2})}\le\frac{C\ln l}l\qquad(|\mu|\le\eps_2l).\]
+The same holds for $\mathsf U_l$ on $(-\infty,0]$ and for the partners. The Wronskian at $z=0$ is, for $\sigma=0$, $2\mathsf U_r(0)\mathsf U_r'(0)$ without cancellation, and the transmission probability of the comparison equation is $(1+e^{\pi\mu})^{-1}$. So
+\begin{equation}\label{top}
+\Am\Am^\sim=\om^2(1+e^{\pi\mu})\bigl(1+O(l^{-1}\ln l)\bigr),\qquad\Bigl|\frac{\om^2}{\Am\Am^\sim}\Bigr|\le2 .
+\end{equation}
+
+\emph{Step 5: above the top, $\zeta_0\le1-\eps_1$, or $l<l_0$ and $t$ large.} $\om^2-V$ has no zero near the real line, and on the curve $\im\int(\om^2-V)^{1/2}dr_*=0$, which stays in the domain of $f$ above, $\cV\le C/N$. By Lemma \ref{LG} $\Am\Am^\sim=\om^2(1+O(1/N))$.
+
+\emph{Step 6: below the top, $\zeta_0\ge1+\eps_1$, $l\ge l_0$, down to $t=0$.} Let $p$ be a fixed point in the barrier and $\mathsf Q=V-\om^2$. We show, uniformly also as $\om\to0$,
+\begin{equation}\label{below}
+\frac{\Phi_\infty'}{\Phi_\infty}(p)=-\mathsf Q^{1/2}\bigl(1+O(\tfrac1l)\bigr),\quad\re\frac{\Phi_+'}{\Phi_+}(p)\ge\tfrac12\re\mathsf Q^{1/2},\quad\Bigl|\frac{\om^2}{\Am\Am^\sim}\Bigr|\le C\min\Bigl\{e^{-cl},\Bigl(\frac{C|\om|}l\Bigr)^{cl}\Bigr\}.
+\end{equation}
+\emph{Right side.} Put $t'=\ln r$, $\Phi=(dr_*/dt')^{1/2}\Psi$. Then $\Psi_{t't'}=[\la^2r^2/\Delta-\om^2r^2A^2/\Delta^2+O(1/r)]\Psi$ with $\la^2=E+\frac14$; the $\frac14$ is the Schwarzian derivative of the logarithm, and it has to be part of $\la^2$, since otherwise the error would grow like $l^{-1}\ln(1/|\om|)$. There is one turning point $r_2'$, simple and of order $\la/|\om|$. In the variable $\ln(r\om/\la)$ the bracket divided by $\la^2$ is $1-e^{2(\cdot)}+O(1/r)$, a family with uniform bounds in a fixed complex neighbourhood of the real line. The usual connection at a simple turning point \cite[Ch.~11]{Olv} gives the first statement and $\Phi_\infty\Phi_\infty^\sim(p)=\om\mathsf Q^{-1/2}\exp(2\int_p^{r_2'}\mathsf Q^{1/2}dr_*)(1+O(1/l))$.
+\emph{Left side.} Put $t'=\ln(r-r_+)$. The leading part of the bracket is $E\frac{r-r_+}{r-r_-}-\om^2\frac{A^2}{(r-r_-)^2}$, which is of order $\om^2$ at the turning point. For $|\om|\ge \om_1$ the argument for the right side applies with error $O(1/\om_1)$. For $|\om|\le \om_1$ and $r-r_+\le X_0/l^2$, $\Phi_+$ is up to a relative error $O(l^{-1})$ and up to the factor $e^{-i\om r_*}$, which cancels in the product, the function ${}_0F_1(;1-i\om/\ka_+;E(r-r_+)/2\eps)$. As $\re(1-i\om/\ka_+)>0$, there is no pole; for large argument $\mathsf z$ the function is a non-zero multiple of $\mathsf z^{-1/4+i\om/2\ka_+}e^{2\sqrt{\mathsf z}}(1+O(\mathsf z^{-1/2}))$. So at $r-r_+=X_0/l^2$ with large $X_0$ the logarithmic derivative is $\mathsf Q^{1/2}(1+O(X_0^{-1/2}))$, and from there to $p$ there is no turning point. This gives the second statement and $|\Phi_+\Phi_+^\sim(p)|\ge c\min(1,|\om|)|\mathsf Q|^{-1/2}\exp(2\re\int^p\mathsf Q^{1/2}dr_*)$. As $2i\Am=W(u_+^-,u_\infty^+)=\Phi_+\Phi_\infty(\Phi_\infty'/\Phi_\infty-\Phi_+'/\Phi_+)$, the product $\Am\Am^\sim$ is at least $c\,|\om|\min(1,|\om|)\exp(2\re\int\mathsf Q^{1/2})$, and the integral over the barrier is at least $cl(1+\ln(l/|\om|))$. This is \eqref{below}.
+
+\emph{Step 7: $l<l_0$.} Here $c=t$ is real. On compact subsets of $t>0$ $|\Am|\ge\om>0$ for real $a$; use continuity. Large $t$: Step 5. For $t\to0$ and $l\ge1$ the solution $u_+^-$ tends to a multiple of $P_l((r-1)/\eps)$, which grows like $r^l$ also for complex $\eps$ near its real value; comparison with Hankel functions of $\om r$ gives $|\Am|\ge c|\om|^{-l}$, for complex $a$ too. For $l=0$ the proof of Lemma \ref{low} uses only absolute values, and gives $\Am\Am^\sim\to1/(4A_+)$. So $\om^2/(\Am\Am^\sim)=O(\om^2)$ for $t\to0$, and with Step 3 $F_l$ is bounded there.
+
+\emph{Conclusion.} By Step 3 for $t\ge\delta l$, by \eqref{below} for $t\le\delta l$, by \eqref{top} and Step 5 for the factor $\om^2/\Am\Am^\sim$, and by Step 7, the integrand of \eqref{subK} is at most $Ce^{-c(l+t)}$. \qed
+
+\section{Small spin: Theorem \ref{T5}(a)}\label{small}
+Put $r=a\varrho$ and $\om=2W/a^2$. As $a\to0$: $r_-=\frac{a^2}2(1+O(a^2))$, $\ka_-=a^{-2}(1+O(a^2))$, $x=2\pi W(1+O(a^2))$, and
+\begin{equation}\label{scaled}
+\Delta=a\bigl(-2\varrho+a(1+\varrho^2)\bigr),\qquad\om A=2W(1+\varrho^2),\qquad\frac d{ds}=\bigl(-2\varrho+a(1+\varrho^2)\bigr)\frac d{d\varrho}.
+\end{equation}
+With $E=2\Lambda/a$ equation \eqref{rad} tends to $\varrho(\varrho X')'+[\Lambda\varrho+W^2(1+\varrho^2)^2]X=0$ for fixed $\Lambda,W$.
+
+\emph{Pointwise limit.} Fix $W>0$ and $l$. As $c=a\om=2W/a\to\infty$, the potential $c^2\sin^2\theta$ in \eqref{ang} has two wells, at the poles, each with the limit $c^2\theta^2$ in two dimensions. So for $l=2n,2n+1$ $E_l=4c(n+\frac12)(1+o(1))$ and $S_l(0)^2=c(1+o(1))$: the radial eigenfunctions of the oscillator in one well have $S(0)^2=2c$, and even and odd functions share both wells. Hence $\Lambda\to4W(n+\frac12)$, which gives \eqref{limiteq}. For fixed $W$ and $l$ $E/\om^2=O(a^3)$. So $\om$ is far above the barrier, $\tau_l\to1$, and on $r\gg a$ $u_+^-$ is a pure wave with an error $O(1/(\om r^2))=O(1/(W\varrho^2))$ (Lemma \ref{LG}). As $-\om dr_*=W(1+\varrho^2)d\varrho/\varrho\,(1+O(a\varrho))$ for $a\varrho$ small, this wave is $\varrho^{-1}e^{iW(\ln\varrho+\varrho^2/2)}$ up to a constant phase and the normalisation, and $|R_{2,l}|^2\to|\cR_n(W)|^2$; near $\varrho=0$ the singular point $\varrho_-\approx a/2$ tends to $0$ and the Frobenius expansions converge uniformly. Also $n(\om)\to(e^{4\pi W}-1)^{-1}$. In \eqref{Kaxis} the two values $l=2n,2n+1$ together have $S_l(0)^2$-weight $2c=4W/a$, so with $\om\dd\om=4a^{-4}W\dd W$
+\begin{equation}\label{pref}
+a^7K=\frac{a^7(1+O(a^2))}{4\pi^2a^2}\int_0^\infty\frac{4W}{a^4}\sum_lS_l(0)^2\tau_l\bigl(|R_{2,l}|^2-n\bigr)dW ,
+\end{equation}
+and the formal limit is $\frac4{\pi^2}\int W^2\sum_ng_n\dd W=C_0$.
+
+\emph{Domination.} Continue $u_+^-$ through the upper half plane to $r<r_-$ and let $J$ be its flux there. Passing $r_-$ gives $J=\om(|R_2|^2e^x-|T_2|^2e^{-x})$, so
+\begin{equation}\label{J2}
+|R_2|^2-n=\frac J{2\om\sinh x}.
+\end{equation}
+Let $r_b=(E/\om^2)^{1/3}$ and $\sigma=\om r_b^2=(E^2/\om)^{1/3}$. For $a\ll|r|\ll1$ $-\Pi\approx\om^2r(r^3+2r_b^3)$.
+
+(I) \emph{$E\le\om^2$, that is $r_b\le1$.} We show with constants that do not depend on $a\le a_1$, $l$, $\om$
+\begin{equation}\label{dom}
+\bigl||R_2|^2-n\bigr|\le C\,\frac{e^{-c\sigma-cW}}{\min(W,1)}.
+\end{equation}
+\emph{(I.1) $r_b\ge C_1a$ and $\sigma\ge1$.} In $\hat\varrho=r/r_b$ we have $-\Pi=\om^2r_b^4\hat q$, $\hat q=(\hat\varrho^2+\alpha^2)^2+2\hat\varrho-\beta\hat\varrho^2-\alpha^2\beta$, $ds=d\hat\varrho/(\beta\hat\varrho^2-2\hat\varrho+\alpha^2\beta)$, with $\alpha=a/r_b\le1/C_1$ and $\beta=r_b\le1$. For $\alpha=0$ $\hat q=\hat\varrho(\hat\varrho^3-\beta\hat\varrho+2)$ has no zero in $\hat\varrho>0$, and $\phi=\int\hat q^{1/2}(2\hat\varrho-\beta\hat\varrho^2-\alpha^2\beta)^{-1}d\hat\varrho$ is $(2\hat\varrho)^{1/2}(1+\dots)$ at $\hat\varrho=0$. So for small fixed $h_1$ the curve $\im\phi=h_1$ in the upper half plane goes from $r_+$, where it may spiral, around $0$ to a point of the negative axis with $\hat\varrho\approx-h_1^2/2$, and it does so for all $\alpha\le1/C_1$ if $C_1$ is large (depending on $h_1$). It is important that the curve starts at $r_+$ on the level $h_1$, where $u_+^-$ is a pure wave of modulus $A_+^{-1/2}e^{-\sigma h_1}$; on another path a reflected part could grow. On this curve $\cV\le C/\sigma$: the contribution of $|r|\ge r_b$ is of order $\int\om^{-1}r^{-3}dr$ near $r_b$ and $O(1/\om)$ near $r_+$, that of $|r|\le r_b$ is of order $(E|r|)^{-1/2}$ at $|r|\approx h_1^2r_b$, and $(Er_b)^{1/2}=\sigma$. By Lemma \ref{LG} $|XX_s|\le C\om e^{-2h_1\sigma}$ at the end point, so $|J|\le C\om e^{-2h_1\sigma}$. As $\sinh x\ge ce^{W}\min(W,1)$, \eqref{dom} follows.
+\emph{(I.2) $\sigma\le1$ and $r_c:=\om^{-1/2}\ge C_1a$.} If $\om\le1$, then $E\le\om^2$ is possible only for $l=0$, \eqref{g} gives $|X|\le C$, $|X_s|\le C\om$ on $|r|=1$, and $|J|\le C\om$. If $\om\ge1$, Lemma \ref{LG} on $[r_c,r_+]$ with $\cV\le C/(\om r_c^2)=C$, and $E\le\om^{1/2}$, give $|X|+|X_s|\le C\om^{1/2}$ at $r_c$. On the half circle $|r|=r_c$ $|\Pi|\le C$ and $\int|ds|\le C$, so $|J|\le C\om$ at $-r_c$. As $\sigma\le1$ and $W=\om a^2/2\le C$, this is \eqref{dom}.
+\emph{(I.3) The rest.} Then $r_b\le C_1a$: if $\sigma\le1$ and $r_c<C_1a$, then $r_b=\sigma^{1/2}r_c<C_1a$. So $\Lambda=aE/2\le CW^2$ and $\sigma\le CW$. For $W\le1$ use Lemma \ref{LG} down to $\varrho=W^{-1/2}$ and then the half circle, as in (I.2): $|J|\le C\om$. For $W\ge1$ $n\le Ce^{-cW}$, and in \eqref{scaled} $-\Pi/W^2=4(1+\varrho^2)^2+(2\Lambda/W^2)(2\varrho-a(1+\varrho^2))$ has parameters in a compact set and no zero on $[\varrho_-,\varrho_+]$; a level curve from $r_+$ to $r_-$ close to this interval, with $\cV\le C/W$, gives $|R_2|^2\le Ce^{-cW}$ as in Lemma \ref{int}(ii).
+
+\emph{Sum over $l$.} The heat kernel of $-\Delta_{S^2}+c^2\sin^2\theta$ at the pole is at most that of $-\Delta_{S^2}$ (Feynman--Kac), so $\sum_lS_l(0)^2e^{-tE_l}\le C(1+1/t)$, hence $\sum_{E_l\le L}S_l(0)^2\le C(1+L)$ uniformly in $c$. For decreasing $F$ $\sum_lS_l(0)^2F(E_l)\le C\int(1+E)|dF(E)|$. With $F=e^{-c(E^2/\om)^{1/3}}$ this is at most $C(1+\om^{1/2})\le C(1+W^{1/2}/a)$. So by \eqref{dom} the part (I) of the integrand of \eqref{pref} is, with the prefactor, at most
+\[CaW\Bigl(1+\frac{W^{1/2}}a\Bigr)\frac{e^{-cW}}{\min(W,1)}\le C(1+W^{1/2})e^{-cW}.\]
+This is integrable. For fixed $W$ the part of the sum with $l>L_0$, $L_0=2n_0$, is small uniformly in $a$: $E_l\ge E_{L_0}$ and $\sigma_{L_0}^3=E_{L_0}^2/\om\to32W(n_0+\frac12)^2$ as $a\to0$, so this part has the additional factor $e^{-c\sigma_{L_0}/2}$, while half of the exponent is enough for the sum. So the sum and the limit $a\to0$ may be exchanged for each $W$.
+
+(II) \emph{$E\ge\om^2$; then $l\ge1$.} We show that the contribution to \eqref{pref} is $O(a^3)$. As $\sinh x\ge c\,\om a^2$, \eqref{J2} gives $\om\tau_l\bigl||R_2|^2-n\bigr|\le C\tau_l|J|/(\om a^2)$. If $1\le E/\om^2\le C_4$, then $-\Pi/E=(\om^2/E)A^2-\Delta$ has parameters in a compact set; for $a=0$ it is $r((\om^2/E)r^3+2-r)$, which is positive on $(0,r_+]$ and like $2r$ at $0$. As in (I.1) a level curve from $r_+$ around $0$ to a point of the negative axis, with $\cV\le CE^{-1/2}$, gives $|J|\le C\om e^{-c\sqrt E}$ for small $a$. If $E/\om^2\ge C_4$, the energy $|X_s|^2-\Pi|X|^2$ on $[1,r_+]$, which gives $|X|+|X_s|\le C\sqrt E$ at $r=1$, and Gronwall's inequality on the half circle $|r|=1$ give $|J|\le Ce^{C_5\sqrt E}$, and by Lemma \ref{bar}, for large $C_4$, $\tau_le^{C_5\sqrt E}\le C\om^{2.7}e^{-\sqrt E}$. In both cases $\om\tau_l\bigl||R_2|^2-n\bigr|\le Ca^{-2}\om^{1.7}(1+\om)e^{-c\sqrt E-c\om}$ on the set considered. The sum over $l$ with $S_l(0)^2\le C(1+l+\om)^4$ and the integral over $\om$ are at most $Ca^{-2}$, and the prefactor in \eqref{Kaxis} times $a^7$ is $O(a^5)$.
+
+By dominated convergence $a^7K\to C_0$, and the bound shows that \eqref{C0} converges absolutely. \qed
+
+\section{The sign of $C_0$: Theorem \ref{T5}(b)}\label{sign}
+This is the only step with computer assistance. The programs \texttt{lg.py}, \texttt{nodes.py} and \texttt{certificate.py} are in the repository. They use ball arithmetic (Arb through python-flint 0.9.0): every number is an interval that contains the true value. Upper ends are added in double precision with safety factors.
+
+Let $k=2n+1$, $\sigma=(2k)^{2/3}W^{1/3}$, $\delta=W/\sigma=(W/2k)^{2/3}$ and $\varrho=\delta^{-1/2}z$. Then \eqref{limiteq} reads
+\begin{equation}\label{zeq}
+(z\partial_z)^2X+\sigma^2q\,X=0,\qquad q=z+(z^2+\delta)^2 .
+\end{equation}
+$X$ is recessive as $z\to\infty$ in $0<\arg z<\frac\pi2$. Let $J_n$ be the flux $\im(\cj Xz\partial_zX)$ on the negative axis, after continuation through the upper half plane. As in \eqref{J2}, with the sign of $\varrho\partial_\varrho$ in place of $\partial_s$,
+\begin{equation}\label{gJ}
+|g_n(W)|=\frac{|J_n|}{2W\sinh2\pi W}\le\frac{|X||z\partial_zX|}{2W\sinh2\pi W}\Big|_{z=-z_0}\qquad\text{for every }z_0>0 .
+\end{equation}
+\emph{Bounds from \eqref{gJ}.} Let $w=\mathrm{const}\cdot(\sigma^2q)^{1/4}X$, $d\xi=\sigma q^{1/2}d\ln z$, and $P=\frac12(w-iw_\xi)$, $P^*=\frac12(w+iw_\xi)$. Then $P'=i\xi'P+\frac i2\xi'\psi w$ and $P^{*\prime}=-i\xi'P^*-\frac i2\xi'\psi w$ with $|\psi\xi'|=|5q_1^2-4qq_2|/(16\sigma|q|^{5/2})$, $q_1=z\partial_zq$, $q_2=z\partial_zq_1$. On a ray $\arg z=\theta_0$ from infinity, on which $\im\xi$ is monotone, $w=e^{i\xi}(1+\eta)$ with $|\eta|\le e^{v}-1$, $|\eta_\xi|\le ve^v$, $v=\int|\psi\xi'|$. From there a path in the variable $\ln z$ leads to $-z_0$; on each of its small cells Gronwall's inequality bounds $|P|$ and $|P^*|$, with enclosures of the increments of $\im\xi$. At the end $|X||z\partial_zX|\le W(|P|+|P^*|)^2(1+|q_1|/(4\sigma|q|^{3/2}))$. The program checks that $q\ne0$ on every cell, that the branch of $q^{1/2}$ is continuous, and that $\im\xi$ is monotone on the ray. The paths are proposed by a floating point search; only the check counts. For complex $W$ the same bound holds with $X$ taken at $W$ and at $\overline W$, and with $|\sinh2\pi W|\ge\sinh(2\pi\re W)$.
+
+\emph{Values at nodes.} For given $n,W$ the program computes $\cR_n(W)$ from the power series at $\varrho=0$ and from the expansion at infinity. In the series the last four coefficients bound the tail by a geometric series. For the expansion at infinity, cut after the term $b_j\varrho^{-j-1}$, let $D$ be the error and $c_0\varrho^{-j}+c_1\varrho^{-j-1}$ the modulus of the residual. With $Q_n=(4n+2)W\varrho+W^2(1+\varrho^2)^2$, which increases, the energy $|\varrho D'|^2+Q_n|D|^2$ gives $(|\varrho D'|^2+Q_n|D|^2)^{1/2}\le c_0\varrho^{-j}/j+c_1\varrho^{-j-1}/(j+1)$.
+
+\emph{The parts of the integral}, with $W_0=2\cdot10^{-4}$ and $W_1=4.5$:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Large $n$.} For $\sigma\ge14$ and $0\le\delta\le0.3$: $|g_n|\le20\,e^{-1.1\sigma}/(2\sinh2\pi W)$.
+\item \emph{$W_0\le W\le W_1$}, 29 panels: Gauss--Legendre quadrature of $W^2\sum_{n<N}g_n$, with $N$ such that all $n\ge N$ belong to the first item. The quadrature error is bounded by the maximum of the integrand on an ellipse with foci at the ends of the panel (sum of the semi-axes twice the half-length), which is taken from \eqref{gJ} for complex $W$.
+\item \emph{$W\ge W_1$.} \eqref{gJ} for all $n$; for $4n+2\le\frac34W$ in the variable $\varrho$ instead of $z$.
+\item \emph{$0<W\le W_0$.} For $\sigma\ge0.77$ \eqref{gJ}. For $\sigma\le0.77$ $g_n\le|\cR_n|^2$ and
+\begin{equation}\label{R2small}
+|\cR_n(W)|^2\le\frac{2+\sigma^{3/2}+2W+W^2}W .
+\end{equation}
+\end{itemize}
+\emph{Proof of \eqref{R2small}.} $Y=\varrho X$ satisfies in $t=W\varrho^2/2$ $Y_{tt}+(1+\kappa(t))Y=0$ with $4t^2(1+\kappa)=Q_n+1$, so $\kappa>0$ decreases in $t$. So $|Y_t|^2+(1+\kappa)|Y|^2$ decreases in $t$, and at $t_0$ it is at most $(1+\kappa(t_0))$ times its value $2$ at infinity. Hence $|\varrho X'|^2+Q_n|X|^2\le4\varrho^{-2}(Q_n+1)$ at $t_0$. The left side increases in $\varrho$, and at $\varrho\to0$ it is $2W^2(1+2|\cR_n|^2)$. At $t_0=\frac12$, that is $W\varrho^2=1$, $Q_n+1=\sigma^{3/2}+(1+W)^2+1$. \qed
+
+\emph{Ranges.} With $\sigma_n=(4n+2)^{2/3}W^{1/3}$ and $\delta_n=W/\sigma_n$ every pair $(n,W)$ is covered: for $W\le W_0$ and $0.77\le\sigma\le18.4$ the bounds hold for $0\le\delta\le3\cdot10^{-4}$, and $\delta=W/\sigma\le W_0/0.77<2.6\cdot10^{-4}$; for larger $\sigma$ the first item applies, since $\delta\le W_0/14$. In each panel $N$ is so large that $\sigma_N\ge14$ at its left end and $\delta_N\le0.3$ at its right end; the complex $W$ on the ellipses have $|\arg W|$ at most $0.18$ (panels with quotient $1.6$ of the end points) or $0.085$ (quotient at most $1.25$), and the tables of bounds are made for these arguments. For $W\ge W_1$ $\delta\le0.3$ implies $\sigma\ge15$, the bounds in the variable $z$ cover $0.3\le\delta\le1.34$, and $4n+2\le\frac34W$ is $\delta\ge1.211$. The programs assert these relations.
+
+\emph{Result.} The bounds proved for the parts are, for $\int W^2\sum g_n\dd W$:
+\begin{center}\small\begin{tabular}{lll}\toprule
+part & proved upper bound & bound found by the program\\\midrule
+$0<W\le W_0$ & $1.6\cdot10^{-5}$ & $2.4\cdot10^{-6}$\\
+$W_0\le W\le0.00131$ (panels 1 to 4) & $2.2\cdot10^{-6}$ & $3.4\cdot10^{-7}$\\
+$0.00131\le W\le0.01374$ (panels 5 to 9) & $1.1\cdot10^{-5}$ & $9.05\cdot10^{-6}$\\
+$0.01374\le W\le W_1$ (panels 10 to 29) & $-2.70\cdot10^{-4}$ & $-2.768\cdot10^{-4}$\\
+$W\ge W_1$ & $1.0\cdot10^{-5}$ & $1.9\cdot10^{-8}$\\\bottomrule
+\end{tabular}\end{center}
+The sum is $-2.308\cdot10^{-4}$, so $C_0\le-\frac4{\pi^2}2.308\cdot10^{-4}<-9.3\cdot10^{-5}$. Controls: the node values agree with an independent integration in double precision; a wrong coefficient in \eqref{limiteq}, a Planck factor with twice the temperature, a path that starts on the wrong side, and the opposite sign are detected. \qed
+
+\section{From $K$ to the stress tensor: Theorem \ref{T6}}\label{stress}
+Throughout $0<a<1$ is fixed, $m=0$ and $\om>0$. $\UU$ is the Unruh state, $\CC$ a comparison state that is regular at the inner horizon. The plan is: the mode sum of $\UU$ (\ref{sU}); the state $\CC$ and its mode sum (\ref{sC}); an exact formula for the difference of the two radial kernels (\ref{sdiff}); a majorant that is uniform up to $r_-$ (\ref{smaj}); the limit (\ref{slim}).
+
+\subsection{The mode sum of the Unruh state}\label{sU}
+\emph{The state.} $\cM$ is a part of the Kruskal extension with coordinates $U,V_+$ of the event horizon: $V_+=e^{\ka_+v}$, $U=\mp e^{-\ka_+u}$, $u=t-r_*$, with the sign $-$ in $\I$ and $+$ in $\II$. Let $\mathcal H=\{V_+=0\}$; its part $U<0$ is the past horizon of $\I$. For real $f\in C_0^\infty(\cM)$ let $q=E^-f$ be the backward solution of $\Box q=f$. By \cite[Definitions 9.1, 9.2, 9.7]{HaK} for spin $0$, with the factor that is fixed by the commutator,
+\begin{equation}\label{defU}
+\ev{\Phi(f)^2}_\UU=-\frac1\pi\int_{S^2}\!A_+d^2\hat\om\int\!\!\int\frac{q(U)q(U')\dd U\dd U'}{(U-U'-i0)^2}-\frac1\pi\int_{S^2}\!d^2\hat\om\int\!\!\int\frac{F(v)F(v')\dd v\dd v'}{(v-v'-i0)^2},
+\end{equation}
+where $q(U)=q|_{\mathcal H}$ and $F=\lim rq$ on past null infinity, at fixed $v$.
+
+\emph{Decay.} Let $f\in C_0^\infty(\II)$ be axisymmetric. The estimates of \cite[Section 6.4]{HaK} are for sources in $r>r_+-\epsilon_0$, in coordinates that are regular at the \emph{past} horizon. They apply to $q$: let $t_\circ$ be a time function on the Kruskal extension that is regular at the past horizon, with $t_\circ-u$ bounded near it and $t_\circ-v$ bounded near past null infinity. Its level sets run to past null infinity, where $q$ need not vanish. So for the cut-off let $t_1\le t_\circ$ be a second time function, equal to $t_\circ$ near the past horizon, with $t_1-t$ bounded for large $r$, and let $\chi$ be $1$ for $t_1\le-2$ and $0$ for $t_1\ge-1$. Then $\Box(\chi q)=[\Box,\chi]q$ in $\{r>r_+-\epsilon_0\}$ has bounded support, because $q$ is supported in the causal past of a compact set, which meets $\{-2\le t_1\le-1\}$ in a bounded set. We cut it off in $r<r_+-\epsilon_0/2$; this changes the backward solution only in $r<r_+$, because past directed causal curves do not leave the white hole. So for $t_1\le-2$, $r\ge r_+$, and in particular for $t_\circ\le-2$, $q$ is the backward solution with a source of compact support. So for $t_\circ\le-2$, with $\delta>0$ arbitrarily small,
+\begin{gather}
+|\partial_t^jq|\le C_j|t_\circ|^{-3-j}\quad(r\ge r_+)\qquad\text{\cite[Theorem 6.8]{HaK}},\label{d1}\\
+|rq-F|\le Cr^{-1+\delta}|t_\circ|^{-1}\quad(|t_\circ|\le r),\qquad|F|\le C|t_\circ|^{-2+\delta}\qquad\text{\cite[Lemma 6.9, Corollary 6.10]{HaK}}.\label{d2}
+\end{gather}
+(Lemma 6.9 there states that $q-\frac{|t_\circ|}rq^{\mathrm{rad}}$ is bounded with all b-derivatives by $(|t_\circ|/r)^{2-\delta}|t_\circ|^{-3+\delta}$, up to a constant.) For $|t_\circ|\ge r$, \eqref{d1} gives $|rq|\le C|t_\circ|^{-2}$. As $q=0$ for $v>v_1$, and as $rq$ is smooth up to past null infinity for bounded $v$, we get
+\begin{equation}\label{L1}
+\int_\R|(rq)(t,r)-F(t+r_*)|\dd t\to0\qquad(r\to\infty).
+\end{equation}
+
+\emph{The transform in the exterior.} For $r>r_+$ let $\hat q_l(\om,r)=\int\!\!\int e^{i\om t}q\,S_l(\theta;\om)\sin\theta\dd\theta\dd t$. By \eqref{d1} it is a solution of \eqref{rad}, $\hat q_l=\alpha u_+^++\beta u_+^-$. By \eqref{L1} $re^{i\om r_*}\hat q_l\to\hat F_l(\om)=\int\!\!\int e^{i\om v}FS_l\sin\theta\dd\theta\dd v$ as $r\to\infty$. A component along $u_\infty^+$ would give a term with the factor $e^{2i\om r_*}$, which has no limit. So $\hat q_l=\hat F_l\cj{u_\infty^+}$. The complex conjugate of \eqref{scat} is $u_+^-+\cj Ru_+^+=(\om/\cj\Am)\cj{u_\infty^+}$, hence
+\begin{equation}\label{albe}
+\alpha=\cj R\beta,\qquad\hat F_l=\frac\om{\cj\Am}\beta .
+\end{equation}
+
+\emph{The limit $r\downarrow r_+$.} Let $\mathsf d_<$, $\mathsf d_>$ be the integrals $\int e^{i\om u}\partial_uq_l\dd u$ over the part $U<0$, respectively $U>0$, of $\mathcal H$, and $\mathsf d_+=\int e^{i\om v}\partial_vq_l\dd v$ over the event horizon $\{U=0,V_+>0\}$; the index $l$ means the integral against $S_l\sin\theta$. We claim
+\begin{equation}\label{hor}
+-i\om A_+^{-1/2}\alpha=\mathsf d_<,\qquad-i\om A_+^{-1/2}\beta=\mathsf d_+ .
+\end{equation}
+Indeed $-i\om\hat q_l=\int e^{i\om t}\partial_tq_l\dd t$. On $u\le0$ $\partial_tq\to\partial_uq|_{\mathcal H}$ for fixed $u$ as $r\to r_+$, with the integrable bound \eqref{d1}. On the compact set $\{-1\le U\le0,0\le V_+\le e^{\ka_+v_1}\}$ write $q=q(U,0)+q(0,V_+)-q(0,0)+UV_+g$ with $g$ smooth. $\partial_t=\ka_+(V_+\partial_{V_+}-U\partial_U)$ annihilates $UV_+$, so $\partial_tq=\partial_uq(U,0)+\partial_vq(0,V_+)+O(|UV_+|)$, and the integral of the last term over a $t$-interval of length $O(\ln(1/|UV_+|))$ tends to $0$. With $e^{i\om t}=e^{i\om u}e^{i\om r_*}=e^{i\om v}e^{-i\om r_*}$ this gives \eqref{hor}.
+
+\emph{The interior.} In $\II$ $q$ has compact support in $t$ for fixed $r$, and $q=0$ for $r<\min_{\operatorname{supp}f}r$. So $\hat q_l$ is a solution of $X_{ss}-\Pi X=\Delta\hat f_l$, $\hat f_l=\int\!\!\int e^{i\om t}\rho^2fS_l\sin\theta\dd\theta\dd t$, that vanishes near $r_-$. For a solution $X$ of \eqref{rad} let
+\[(f,X)_l=\int\!\!\int\!\!\int e^{i\om t}f\,S_l(\theta;\om)X(r)\,\rho^2\sin\theta\dd t\dd r\dd\theta .\]
+Then $\frac d{dr}W(\hat q_l,X)=-\hat f_lX$, so $W(\hat q_l,X)=-(f,X)_l$ between $\operatorname{supp}f$ and $r_+$. There $\hat q_l=\alpha'u_+^++\beta'u_+^-$, and with $W(u_+^+,u_+^-)=-2i\om$
+\begin{equation}\label{pair}
+-i\om\alpha'=-\tfrac12(f,u_+^-)_l,\qquad-i\om\beta'=\tfrac12(f,u_+^+)_l .
+\end{equation}
+The argument for \eqref{hor}, now on the compact set $\{0\le U\le U_0,0\le V_+\le e^{\ka_+v_1}\}$, gives $-i\om A_+^{-1/2}\alpha'=\mathsf d_>$ and $-i\om A_+^{-1/2}\beta'=\mathsf d_+$. So $\beta'=\beta$. With \eqref{albe}
+\begin{equation}\label{alld}
+A_+^{1/2}\mathsf d_<=\tfrac12\cj R\,(f,u_+^+)_l,\qquad A_+^{1/2}\mathsf d_>=-\tfrac12(f,u_+^-)_l,\qquad\hat F_l=\frac i{2\cj\Am}(f,u_+^+)_l .
+\end{equation}
+
+\emph{The vacuum in $U$.} For real functions $q$ with compact support in $U\ne0$ put $\hat q_\lessgtr(\om)=\int e^{i\om u}q\dd u$ over $U<0$, $U>0$. In the variables $u$ the kernel $-(U-U'-i0)^{-2}dUdU'$ is $-\ka_+^2/4$ times $\sinh^{-2}(\frac{\ka_+}2(u-u'-i0))$ for $U,U'<0$, $\sinh^{-2}(\frac{\ka_+}2(u-u'+i0))$ for $U,U'>0$, and $\cosh^{-2}(\frac{\ka_+}2(u-u'))$ for different signs. The Fourier transforms of these are $\om(1-e^{-2y})^{-1}$, $\om e^{-2y}(1-e^{-2y})^{-1}$ and $-\om/(2\sinh y)$, with $y=\pi\om/\ka_+$. So
+\begin{equation}\label{mellin}
+-\int\!\!\int\frac{q(U)q(U')\dd U\dd U'}{(U-U'-i0)^2}=\int_\R\frac\om{1-e^{-2y}}\bigl|\hat q_<-e^{-y}\hat q_>\bigr|^2d\om=\int_\R\frac{|\mathsf d_<-e^{-y}\mathsf d_>|^2}{\om(1-e^{-2y})}\dd\om .
+\end{equation}
+Our $q|_{\mathcal H}$ does not vanish at $U=0$, vanishes for large $U$, and satisfies \eqref{d1} for $U\to-\infty$ ($t_\circ\approx u$). The last form of \eqref{mellin} holds for it too. Multiply $q$ by $\chi_k$, a function of $\ln|U|$ that is $1$ for $|\ln|U||\le k$, $0$ for $|\ln|U||\ge2k$, and linear between. The left side is a multiple of the squared norm of the half derivative, that is of the smallest Dirichlet integral of an extension to a half plane; for $\chi_k(\ln|z|)$ near $0$ the Dirichlet integral is $O(1/k)$, so the left side is continuous along this sequence. On the right $\mathsf d_<-e^{-y}\mathsf d_>$ converges for every $\om\ne0$, and the terms are squares; so the equality holds in the limit. As $\int\partial_Uq\dd U=0$ over $\mathcal H$ and $\int|u\,\partial_uq|\dd u<\infty$ where $|u|$ is large, $\mathsf d_<-e^{-y}\mathsf d_>=O(\om)$ at $\om=0$, and the integrand is bounded there. There is no separate contribution of $\om=0$.
+
+\emph{Result.} In the same way the second term of \eqref{defU} is $\frac1\pi\int_{S^2}\int_0^\infty\om|\hat F|^2d\om$. For each $\om$ the $S_l(\cdot;\om)$ are complete, and $f$ is axisymmetric. Insert \eqref{alld} in \eqref{mellin}:
+\[A_+|\mathsf d_<-e^{-y}\mathsf d_>|^2=\tfrac14\bigl|(f,\cj Ru_+^++e^{-y}u_+^-)_l\bigr|^2=\tfrac14\Bigl|\int\!\!\int\!\!\int e^{-i\om t}fS_l\,(Ru_+^-+e^{-y}u_+^+)\rho^2\sin\theta\Bigr|^2 .\]
+Replace $\om<0$ by $-\om$, with $u_+^\pm(-\om)=u_+^\mp(\om)$, $R(-\om)=\cj{R(\om)}$. With
+\begin{equation}\label{psiS}
+\psi^\UU=e^{-y/2}u_+^++e^{y/2}Ru_+^-,\qquad\psi^\DD=e^{y/2}u_+^++e^{-y/2}Ru_+^-
+\end{equation}
+we obtain, for axisymmetric $f\in C_0^\infty(\II)$, absolutely convergent because all terms are non-negative,
+\begin{gather}
+\ev{\Phi(f)^2}_\UU=\frac12\sum_l\int_0^\infty\!\!\int\!\!\int\mathsf f_l(\om,r)\,\cj{\mathsf f_l(\om,r')}\,H_\UU(r,r')\dd r\dd r'\dd\om,\quad\mathsf f_l=\int\!\!\int e^{-i\om t}fS_l\rho^2\sin\theta\dd\theta\dd t,\label{WU}\\
+H_\UU=\frac{\psi^\UU\otimes\cj{\psi^\UU}+\psi^\DD\otimes\cj{\psi^\DD}}{2\om\sinh y}+\frac\om{|\Am|^2}\,u_+^-\otimes\cj{u_+^-}.\label{HU}
+\end{gather}
+As a check, this is the formula on which \cite{ZCOO} is based, with the same constants.
+
+\subsection{The comparison state and its mode sum}\label{sC}
+Let $\cM_*$ be the space-time of \cite[Section 9.1]{KdS} for $\La=0$: it is Kerr for $r>r_--\rho_0/2$, and for $r\le r_--\rho_0$ a cylinder. Precisely, let $\rho_0$ be small, $\Delta_*=\Delta$ for $r\ge r_--\rho_0/2$, a positive constant for $r\le r_--\rho_0$, and $c\min(r_--r,\rho_0)\le\Delta_*\le C\rho_0$ for $r<r_-$ with $c,C$ independent of $\rho_0$, $\cR=r_-^2+a^2+(r^2-r_-^2)\zeta(r)$ with a cut-off $\zeta$ that is $1$ for $r\ge r_--\rho_0/2$ and $0$ for $r\le r_--\rho_0$, and $\rho_*^2=\cR-a^2\sin^2\theta$; the metric is that of Kerr with $\Delta,r^2+a^2,\rho^2$ replaced by $\Delta_*,\cR,\rho_*^2$. We add the mass function $m_*=Q(r)/\rho_*^2$ with $Q\ge0$, $Q=0$ for $r\ge r_--\rho_0/2$, $Q\ge q_0>0$ for $r\le r_--\frac58\rho_0$ and $Q=r^2$ near $-\infty$. The separated radial equation is
+\begin{equation}\label{Pistar}
+X_{ss}=\Pi_*X,\quad\frac d{ds}=\Delta_*\frac d{dr},\qquad\Pi_*=(E+Q)\Delta_*-\om^2\mathsf B^2 .
+\end{equation}
+\cite[Lemma 7]{KdS} constructs a Hadamard state on such a space-time, across both sides of the inner horizon, that is thermal at temperature $\ka_-/2\pi$ beyond it. It uses \cite[Theorem 9.7]{Ger}, whose hypothesis (H2) is a mass function bounded below by a positive constant. Our $m_*$ vanishes near $r_-$. A conformal factor repairs this.
+\begin{lemma}\label{conf}
+For small $d_1>0$ there are a smooth function $\mathsf O(r)>0$ on $\{r<r_-+d_1\}$, constant on the cylinder, and $c>0$ with $m_*\mathsf O-\Box_*\mathsf O\ge c$. With $g'=\mathsf O^2g_*$ and $\Phi=\mathsf O\Phi'$ the equation $(\Box_*-m_*)\Phi=0$ is equivalent to $(\Box_{g'}-m')\Phi'=0$ with $m'=\mathsf O^{-3}(m_*\mathsf O-\Box_*\mathsf O)$, which is bounded below by a positive constant.
+\end{lemma}
+\emph{Proof.} $\rho_*^2\Box_*\mathsf O=(\Delta_*\mathsf O')'$. Let $\Delta_*\mathsf O'=-c_0(r-r_-)$ for $r\ge r_--\frac34\rho_0$; there $\mathsf O'$ is smooth, equal to $c_0/(r_+-r)$ on the Kerr part, and $\rho_*^2(m_*\mathsf O-\Box_*\mathsf O)=Q\mathsf O+c_0\ge c_0$. Between $r_--\rho_0$ and $r_--\frac34\rho_0$ cut $\mathsf O'$ off to $0$; the terms are $O(c_0)$, and $Q\mathsf O\ge q_0\mathsf O$ absorbs them if $\mathsf O$ is near $1$ and $c_0$ is small. For the second statement, in dimension four $\mathsf O^{-3}\Box_*(\mathsf O\Phi')=\mathsf O^{-4}\nabla(\mathsf O^2\nabla\Phi')+\mathsf O^{-3}\Phi'\Box_*\mathsf O$, and the first term is $\Box_{g'}\Phi'$. \qed
+
+$\{r<r_-+d_1\}$ with $g'$ is globally hyperbolic with the same Cauchy surface as in \cite{KdS} ($r$ decreases along future causal curves in $\II$, so they do not leave the set before they meet it). $\mathsf O$ is invariant under the Killing fields and under the reflection $(U,V)\to(-U,-V)$, and it does not change causal structure, optical metric or shift. So the hypotheses (H1) and (H3) hold as in the proof of \cite[Lemma 7]{KdS}, and (H2) holds by Lemma \ref{conf}. \cite[Theorem 9.7]{Ger} gives a quasi-free Hadamard state for $\Phi'$, and $\Phi=\mathsf O\Phi'$ defines the state $\CC$ for the field $\Phi$, which is massless near $r_-$, on both sides of $\{V=0\}$.
+
+\emph{Mode sum.} For $r<r_-$ let $X_e>0$ be the solution of \eqref{Pistar} that decays as $r\to-\infty$, and
+\begin{equation}\label{chi0}
+\chi_0=\frac{2i\om X_e}{W(X_e,u_-^+)}=u_-^-+e^{i\vartheta}u_-^+,\qquad\vartheta\in\R .
+\end{equation}
+Its continuations to $\II$ through the upper and lower half plane are $\chi^\UU=e^{x/2}u_-^-+e^{-x/2}e^{i\vartheta}u_-^+$ and $\chi^\DD=e^{-x/2}u_-^-+e^{x/2}e^{i\vartheta}u_-^+$. By \cite[Lemma 8]{KdS} the analogue of \eqref{WU} for $\CC$ and axisymmetric $f$ supported in $\{r_-<r<r_-+d_1\}$ holds with
+\begin{equation}\label{HC}
+H_\CC=\frac{\chi^\UU\otimes\cj{\chi^\UU}+\chi^\DD\otimes\cj{\chi^\DD}}{2\om\sinh x}.
+\end{equation}
+Its proof is written for $\La>0$ and a positive mass term. It uses the hypotheses (H1) to (H3), a conserved positive energy that controls the $L^2$-norm on compact sets (here the energy of $\Phi'$, with $m'\ge c$), the discrete spectrum of the angular operator with uniform gaps, a lower bound of $\Pi_*$ beyond $r_-$ (here $\Pi_*\ge(E+Q)\Delta_*-C\om^2$), and the local form of the equation at $r_-$. All of these hold here, for $m=0$; $\La$ does not enter otherwise.
+
+\subsection{An exact formula for the difference}\label{sdiff}
+Let $\check\psi^\UU$ and $\check\psi^\DD$ be the continuations of $\psi=u_+^++Ru_+^-$ from $r>r_+$ to the interval $(r_--\rho_0/2,r_-)$ through the upper and the lower half plane. In $\II$ they are $\psi^\UU,\psi^\DD$ of \eqref{psiS}. On $r<r_-$ write
+\begin{equation}\label{alep}
+\check\psi^S=\alpha_S\chi_0+\beta_Su_-^+\qquad(S=\UU,\DD).
+\end{equation}
+\begin{proposition}\label{exact}
+For all $l\ge0$ and $\om>0$, with $\mathsf s_\UU=-1$, $\mathsf s_\DD=1$,
+\begin{multline}\label{star}
+H_\UU-H_\CC=-\frac\tau{2\om\sinh x}\sum_S\chi^S\otimes\cj{\chi^S}+\frac{\tau e^x|R_2|^2}\om\,\chi^\DD\otimes\cj{\chi^\DD}+\frac\om{|\Am|^2}\,u_+^-\otimes\cj{u_+^-}\\
++\sum_S\frac1{2\om\sinh y}\Bigl\{\alpha_S\cj{\beta_S}e^{\mathsf s_Sx/2}\chi^S\otimes\cj{u_-^+}+\text{h.c.}+|\beta_S|^2e^{\mathsf s_Sx}u_-^+\otimes\cj{u_-^+}\Bigr\}.
+\end{multline}
+\end{proposition}
+\emph{Proof.} The coefficient of $u_-^-$ in $\psi^\UU$ is $a_\UU$, in $\psi^\DD$ $a_\DD$. Passing $r_-$ gives $\alpha_\UU=e^{-x/2}a_\UU$, $\alpha_\DD=e^{x/2}a_\DD$, and going back $\psi^S=\alpha_S\chi^S+\beta_Se^{\mathsf s_Sx/2}u_-^+$. By \eqref{aU} and \eqref{aD} with $\om_+=\om_-=\om$
+\[\frac{|\alpha_\UU|^2}{2\om\sinh y}=\frac{1-\tau}{2\om\sinh x},\qquad\frac{|\alpha_\DD|^2}{2\om\sinh y}=\frac{1-\tau}{2\om\sinh x}+\frac{\tau e^x|R_2|^2}\om .\]
+Insert this in \eqref{HU} and subtract \eqref{HC}. \qed
+
+Every term on the right is small when $\tau$ is small. As a check, the coefficient of $u_-^-\otimes\cj{u_-^-}$ is, with $\om/|\Am|^2=\tau/\om$,
+\begin{equation}\label{mm}
+\frac\tau\om\bigl(-\coth x+|R_2|^2+|T_2|^2\bigr)=\frac{2\tau}\om\bigl(|R_2|^2-n(\om)\bigr)=\frac{e_l}{\om^2}.
+\end{equation}
+
+\subsection{A majorant that is uniform up to $r_-$}\label{smaj}
+Let $\cD X=\frac12(-i\om X+X_s/A)$, the radial form of $\partial_v=\frac12(\partial_t+\partial_{r_*})$ on the axis.
+\begin{proposition}\label{maj}
+There are $r_3\in(r_-,r_-+d_1)$ and $C,c>0$ such that for all $l\ge0$, $\om>0$ and $r,r'\in(r_-,r_3]$
+\begin{equation}\label{majorant}
+\bigl|(\cD\otimes\cj\cD)(H_\UU-H_\CC)(r,r')\bigr|\le Ce^{-c(l+\om)}.
+\end{equation}
+On compact subsets of $(r_-,r_3]^2$ the same holds, with $C$ depending on the subset, for $H_\UU-H_\CC$ and its first derivatives $X\to\om X,X_s$ in each variable.
+\end{proposition}
+\emph{Proof.} Let $N=1+l+\om$ and $\|X\|_r=|X(r)|+|X_s(r)|$. $k$ is a number that may change.
+
+\emph{Step 0: propagation towards $r_-$.} On $(r_-,1)$ $-\Pi=E|\Delta|+\om^2A^2$ increases in $r$. In $\II$ $s$ increases as $r$ decreases, and $\mathsf e=|X_s|^2+(-\Pi)|X|^2$ satisfies $\mathsf e_s=(-\Pi)_s|X|^2\le0$. So for $r_3\le1$, all $r\in(r_-,r_3]$ and every solution $X$
+\begin{equation}\label{prop}
+\om A|X(r)|+|X_s(r)|\le2\mathsf e(r_3)^{1/2}\le CN\|X\|_{r_3},\qquad|\cD X(r)|\le CN\|X\|_{r_3},
+\end{equation}
+and $|X(r)|\le CN\|X\|_{r_3}(1+|s(r)-s(r_3)|)$. So it suffices to bound the coefficients in \eqref{star} together with the norms $\|\cdot\|_{r_3}$ of the solutions, by $CN^ke^{-cN}$. For $X=u_-^+$ the same energy, followed from $r_-$ to $r_3$, grows at most like $-\Pi$; as $\mathsf e(r_-)=2\om^2A_-$ and $-\Pi(r_-)=\om^2A_-^2$, $\mathsf e(r_3)\le2|\Pi(r_3)|/A_-$, so
+\begin{equation}\label{um}
+\|u_-^+\|_{r_3}\le CN .
+\end{equation}
+Followed from $r_+$ to $r_3$, the energy of $u_+^-$ grows at most by the factor $1+CE/\om^2$ from $2\om^2A_+$, so $\|u_+^-\|_{r_3}\le CN$ and $|R_2|^2\le C(1+E/\om^2)$.
+
+\emph{Step 1: $\om\ge dN$, $N\ge N_0$} ($d>0$ will be fixed in Step 3). By Lemma \ref{int}(ii) $|R_2|\le Ce^{-cN}$, and $e^{-x},e^{-y}\le Ce^{-cN}$. From \eqref{psiS}, \eqref{HU}
+\[\om H_\UU=\coth y\,\bigl(u_+^+\otimes\cj{u_+^+}+|R|^2u_+^-\otimes\cj{u_+^-}\bigr)+\csch y\,\bigl(Ru_+^-\otimes\cj{u_+^+}+\text{h.c.}\bigr)+\tau\,u_+^-\otimes\cj{u_+^-},\]
+which is $u_+^+\otimes\cj{u_+^+}+u_+^-\otimes\cj{u_+^-}$ up to coefficients $O(e^{-cN})$. With $u_+^-=T_2u_-^-+R_2u_-^+$ and $u_+^+=\cj{u_+^-}$ this is $u_-^+\otimes\cj{u_-^+}+u_-^-\otimes\cj{u_-^-}$ up to coefficients $O(e^{-cN})$, since $|T_2|^2=1+|R_2|^2$. $\om H_\CC$ is the same up to $\coth x-1$ and $\csch x$. With \eqref{prop}, \eqref{um} we get \eqref{majorant}.
+
+\emph{Step 2: the exterior for $\om\le dN$, $N\ge N_0$.} Then $l\ge1$ and $E\ge c_1N^2$. Fix $\vartheta_2>0$ and put $r_2=1+\eps\cosh\vartheta_2$, $r_1=1-\eps\cosh\vartheta_2$, with $\vartheta_2$ so small that $r_2<r_m$ and $r_--\rho_0/2<r_1<r_-$. We show that for small $d$ and large $N_0$ there is $c'>0$, independent of $\om$, with
+\begin{equation}\label{ext}
+|\Am|\ge ce^{c'N},\qquad\tau\le C\om^2e^{-2c'N},\qquad\|\psi\|_{r_2}\le CN^2\om e^{-c'N}.
+\end{equation}
+Use $\Phi_+=A^{1/2}u_+^-$, $\Phi_\infty=A^{1/2}u_\infty^+$, $'=d/dr_*$, $h=|\Phi_+|$, and let $r_t<r_t'$ be the points in $(r_+,\infty)$ with $V=\om^2$; for small $d$, $r_t$ is close to $r_+$, $r_t'$ is large, $V$ increases on $(r_+,r_t)$ and decreases on $(r_t',\infty)$, and $V>\om^2$ between.
+(a) On $(r_+,r_t)$ $(|\Phi_+'|^2+(\om^2-V)|\Phi_+|^2)'=-V'|\Phi_+|^2\le0$. So this quantity is at most its value $2\om^2$ at $r_+$, and $|\Phi_+'|^2\le2\om^2$ at $r_t$. As $|\Phi_+\Phi_+'|^2=(hh')^2+\om^2\ge\om^2$, $h^2\ge\frac12$ at $r_t$. Also $h(r_t)\le CN$: $h\le2$ where $V\le\om^2/2$, and the rest of $(r_+,r_t)$ has bounded $r_*$-length, because $(\ln V)'\ge c$ near $r_+$.
+(b) For $r_t<r\le r_2$ $(hh')'=|\Phi_+'|^2+(V-\om^2)h^2\ge0$, and $\arsinh(hh'/\om)$ grows at least at the rate $2(V-\om^2)^{1/2}$. At $r_t$ it is at least $-\arsinh(CN)$. As $V-\om^2\ge c_2N^2$ on $[r_2',r_2]$ for a fixed $r_2'<r_2$, and as the integral of $(V-\om^2)^{1/2}$ from $r_t$ to $r_2'$ is at least $cN$, $hh'>0$ on $[r_2',r_2]$ for large $N_0$. While $hh'\le0$, $|\Phi_+'|^2$ does not increase, so $h^2\ge\frac12$; after that $h$ increases. So $h^2\ge\frac12$ on $[r_t,r_2]$.
+(c) $h''=(V-\om^2)h+\om^2h^{-3}\ge c_2N^2h$ on $[r_2',r_2]$ with $h\ge2^{-1/2}$, $h'\ge0$ at $r_2'$. Comparison with $\cosh$ gives $h'(r_2)\ge ce^{c'N}$.
+(d) In the same way from the right: $|\Phi_\infty'|^2+(\om^2-V)|\Phi_\infty|^2$ does not exceed $2\om^2$ on $(r_t',\infty)$, so $|\Phi_\infty|^2\ge\frac12$ at $r_t'$; $|\Phi_\infty(r_t')|\le CN$, because $V$ is between $\om^2/2$ and $\om^2$ on an $r_*$-length at most $C\sqrt E/\om$; and $\re(\cj{\Phi_\infty}\Phi_\infty')<0$, $|\Phi_\infty|^2\ge\frac12$ at $r_2$, because the integral of $(V-\om^2)^{1/2}$ from $r_2$ to $r_t'$ is at least $cN$.
+(e) So $2|\Am|=|\Phi_+\Phi_\infty||\Phi_\infty'/\Phi_\infty-\Phi_+'/\Phi_+|\ge|\Phi_\infty(r)|h'(r)$ at $r=r_2$ and in a fixed interval to its right. This gives the first two bounds in \eqref{ext}, and $|\psi(r)|=\om|u_\infty^+(r)|/|\Am|\le2\om/h'(r)$ up to a constant. The bound for $\psi_s$ follows from $\psi_{ss}=\Pi\psi$, $|\Pi|\le CN^2$, on that interval.
+
+\emph{Step 3: from $r_2$ to $r_1$, and the conclusion for $\om\le dN$, $N\ge N_0$.} Go from $r_2$ to $r_1$ along $r=1+\eps\cosh(\vartheta_2+i\phi)$, $0\le\pm\phi\le\pi$, with $+$ for $\UU$ and $-$ for $\DD$. With $\vartheta=\vartheta_2+i\phi$, $\Delta=\eps^2\sinh^2\vartheta$, $ds=d\vartheta/(\eps\sinh\vartheta)$, put $X=(\sinh\vartheta)^{-1/2}(X_1+X_2)$, $X_s=\eps\sqrt E(\sinh\vartheta)^{1/2}(X_1-X_2)$. Then
+\[\frac{dX_{1,2}}{d\vartheta}=\pm\sqrt E\,X_{1,2}+\tfrac12\coth\vartheta\,X_{2,1}\mp\frac{\om^2A^2}{2\eps^2\sqrt E\sinh^2\vartheta}(X_1+X_2).\]
+On the path $d\vartheta=i\dd\phi$, so the first term only rotates, and $|X_1|+|X_2|$ grows at most by $Ce^{Cd^2N}$. So for both $S$
+\begin{equation}\label{r1}
+\|\check\psi^S\|_{r_1}\le CN^k\om\,e^{-c'N+Cd^2N}.
+\end{equation}
+\emph{$\chi_0$.} Let $0<\rho_3<\frac12(r_--r_1)$. $\chi_0=e^{i\vartheta/2}g$ with $g$ real. On $r<r_-$ $s$ increases with $r$. For $d$ small, depending on $\rho_3$, $\Pi_*$ has one zero $r_t''\in(r_--\rho_3/2,r_-)$, $\Pi_*\ge c(\rho_3)$ for $r\le r_--\rho_3/2$, and $-\Pi_*$ increases on $(r_t'',r_-)$. There $g_s^2+(-\Pi_*)g^2$ increases to its limit $4\om^2A_-$, so $|g_s|\le C\om$. For $r<r_t''$ $gg_s>0$ and $|g|$, $|g_s|$ increase, so $|g_s|\le C\om$ there too; integrating $g_{ss}=\Pi_*g$ between $r_--\rho_3$ and $r_--\rho_3/2$ we get $|g|\le C(\rho_3)\om$ for $r\le r_--\rho_3$. So $\|\chi_0\|_{r_1}+\|\chi_0\|_{r_--\rho_3}\le C(\rho_3)\om$. On the half circles $|r-r_-|=\rho_3$ $\int|ds|\le C$ and $|\Pi|\le CN^2(\rho_3+d^2)$. With $r_3=r_-+\rho_3$ Gronwall's inequality gives
+\begin{equation}\label{chi3}
+\|\chi^S\|_{r_3}\le C(\rho_3)N\om\,e^{C_4N(\rho_3^{1/2}+d)}.
+\end{equation}
+\emph{The coefficients.} From \eqref{alep} $\beta_S=W(\chi_0,\check\psi^S)/W(\chi_0,u_-^+)$ and $W(\chi_0,u_-^+)=W(u_-^-,u_-^+)=2i\om$; evaluated at $r_1$ this and \eqref{r1} give $|\beta_S|\le CN^k\om e^{-c'N+Cd^2N}$. By the formulas in the proof of Proposition \ref{exact} $|\alpha_S|\le CNe^{CdN}$, because $x,y\le CdN$, $\sinh y/\sinh x\le Ce^{CdN}$ and $\tau|R_2|^2\le CN^2$. Now consider the terms of \eqref{star}, with $1/(\om\sinh x)+1/(\om\sinh y)\le C\om^{-2}$. First term: $\tau\om^{-2}\|\chi^S\|_{r_3}^2$, with $\tau\le C\om^2e^{-2c'N}$. Second: $\tau|R_2|^2\om^{-1}\|\chi^\DD\|_{r_3}^2e^{CdN}$ with $\tau|R_2|^2\le CN^2e^{-2c'N}$. Third: $\om|\Am|^{-2}\|u_+^-\|_{r_3}^2\le CN^3e^{-2c'N}$. Mixed terms: $\om^{-2}|\alpha_S||\beta_S|\|\chi^S\|_{r_3}\|u_-^+\|_{r_3}$, where $\beta_S$ and $\chi^S$ each bring a factor $\om$. Last terms: $\om^{-2}|\beta_S|^2\|u_-^+\|_{r_3}^2$. So each term is at most
+\[C(\rho_3)N^k\exp\bigl(-c'N+C_5N(\rho_3^{1/2}+d)\bigr),\]
+with $C_5$ independent of $\rho_3,d$. Choose $\rho_3$, then $d$, then $N_0$. This proves \eqref{majorant} for $\om\le dN$.
+
+\emph{Step 4: $N\le N_0$.} There are finitely many $l$. For $\om\ge\om_0>0$ everything in \eqref{star} is continuous and $|\Am|\ge\om$, and \eqref{prop} gives a bound that is uniform up to $r_-$. Let $\om\to0$ for fixed $l$. We claim
+\begin{equation}\label{smallom}
+\|\psi\|_{r_2}=O(\om),\qquad\|\chi_0\|_r=O(\om)\ \text{for each }r\in[r_1,r_-),\qquad\tau=O(\om^2).
+\end{equation}
+Then $\|\check\psi^S\|_{r_1}=O(\om)$ and $\|\chi^S\|_{r_3}=O(\om)$, because the coefficients on the paths are bounded; $\beta_S=O(\om)$, and $\alpha_S=O(1)$ since $\tau|R_2|^2=O(1)$; so every term of \eqref{star} is $O(1)$: the weights are $O(\om^{-2})$, the second term is $O(\om^{-1}\cdot\om^2)$, and $\om/|\Am|^2=\tau/\om$.
+\emph{$\chi_0$:} $X_e$ is continuous in $\om$, positive and increasing in $s$ at $\om=0$, where $\Pi_*\ge0$; and $u_-^+$ tends to the solution that is $A_-^{-1/2}$ at $r_-$ with $(u_-^+)_s=0$ there. So $W(X_e,u_-^+)\to-A_-^{-1/2}(X_e)_s(r_-)\ne0$, and \eqref{chi0} gives the claim.
+\emph{$l=0$:} by the proof of Lemma \ref{low} $|\Am|\to\frac12A_+^{-1/2}$, and $u_\infty^+$ and its $s$-derivative are bounded on compact subsets of $(r_+,\infty)$. As $\psi=(\om/\Am)u_\infty^+$, the claim follows.
+\emph{$l\ge1$:} $u_+^-\to A_+^{-1/2}P_l((r-1)/\eps)$ with its derivative, uniformly on compact sets, so $h'(r)$ has a positive limit for $r$ near $r_2$ (the Legendre polynomials $P_l$ increase beyond $1$). $V\ge c/r^2$ for $r\ge r_2$, so the barrier extends from $r_2$ to $r_t'\approx\sqrt E/\om$, and (d) of Step 2 holds for small $\om$, because $\int(V-\om^2)^{1/2}dr_*\to\infty$ and $\arsinh(|\re(\cj{\Phi_\infty}\Phi_\infty')|/\om)$ is bounded at $r_t'$. By (e) $|\psi|\le C\om/h'=O(\om)$ near $r_2$, and the same for $\psi_s$. $\tau=O(\om^{2.7})$ by Lemma \ref{bar}. \qed
+
+\subsection{The limit}\label{slim}
+$\UU$ is Hadamard on $\cM$ by \cite[Theorem 10.1]{HaK}, and $\CC$ is Hadamard on $\{r<r_-+d_1\}$. Both have the commutator of the massless field. So the difference $\mathsf G$ of their two-point functions is smooth and symmetric for $r_-<r,r'<r_-+d_1$. By \eqref{WU} and its analogue for $\CC$, the part of $\mathsf G$ that is invariant under rotations in $\varphi$ and in $\varphi'$ is, as a distribution,
+\begin{equation}\label{G0}
+\mathsf G_0=\frac1{8\pi^2}\sum_{l\ge0}\int_0^\infty\re\bigl[e^{-i\om(t-t')}S_l(\theta)S_l(\theta')(H_\UU-H_\CC)(r,r')\bigr]d\om .
+\end{equation}
+(The factor is $\frac12(2\pi)^{-2}$, because $\int f\,dvol=2\pi\int f\rho^2\sin\theta\dd t\dd r\dd\theta$.) By Proposition \ref{maj} and $|S_l(\theta;\om)|\le CN^2$ the right side and its derivatives $\partial_t,\partial_{r_*}$ in each point converge absolutely and locally uniformly. So \eqref{G0} holds at every point, with these derivatives. On the axis $\mathsf G=\mathsf G_0$, and $\partial_v=\frac12(\partial_t+\partial_{r_*})$ there. At coinciding points of the axis
+\[\ev{(\partial_v\Phi)^2}_\UU-\ev{(\partial_v\Phi)^2}_\CC=\frac1{8\pi^2}\sum_{l\ge0}\int_0^\infty S_l(0)^2\,(\cD\otimes\cj\cD)(H_\UU-H_\CC)(r,r)\dd\om .\]
+As $r\to r_-$ with $(l,\om)$ fixed, $\cD u_-^+\to0$ and $|\cD u_-^-|^2\to\om^2/A_-$. So by \eqref{mm} the integrand tends to $S_l(0)^2e_l/A_-$. By \eqref{majorant} and dominated convergence the right side tends to the number $K$ of \eqref{K}. It does not depend on $t$, so the limit is uniform in $U$ on compact sets.
+
+On the axis $g(\partial_v,\partial_v)=\frac14(g_{tt}+g_{r_*r_*})=\frac14(-\Delta/A+\Delta/A)=0$. So $T_{vv}=(\partial_v\Phi)^2$ there, and neither $\ev{\Phi^2}$ nor the local terms proportional to $g_{vv}$ enter. The renormalisation is local and the same for both states, so $\ev{T_{vv}}_\UU-\ev{T_{vv}}_\CC\to K$. Near $V=0$ the space-time $\cM_*$ is Kerr, the field equation is $\Box\Phi=0$, and $\CC$ is Hadamard on both sides; so $\ev{T_{VV}}_\CC$ is smooth across $V=0$, and $\ev{T_{vv}}_\CC=\ka_-^2V^2\ev{T_{VV}}_\CC\to0$. As $\partial_V=(\ka_-|V|)^{-1}\partial_v$, \eqref{TVV} follows. \qed
+
+\section{Numerical values}\label{num}
+The following numbers are floating point values without error bounds; no theorem uses them. They come from \eqref{Kaxis} with power series in 200 bits (\texttt{modes.py}, \texttt{check\_kerr.py}).
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule
+$a/M$ & $0.10$ & $0.12$ & $0.15$ & $0.20$ & $0.30$ & $0.40$\\
+$M^4K$ & $-530$ & $-118$ & $-15.4$ & $-0.107$ & $0.179$ & $0.0382$\\
+$10^5a^7K/M^3$ & $-5.30$ & $-4.21$ & $-2.62$ & $-0.137$ & $3.92$ & $6.25$\\\midrule
+$a/M$ & $0.50$ & $0.80$ & $0.862$ & $0.90$ & $0.95$ & $0.99$\\
+$M^4K$ & $8.43\cdot10^{-3}$ & $3.013\cdot10^{-5}$ & $-5\cdot10^{-9}$ & $-2.32\cdot10^{-6}$ & $-8.18\cdot10^{-7}$ & $-1.74\cdot10^{-8}$\\\bottomrule
+\end{tabular}\end{center}
+The value at $0.8$ agrees with the printed one in \cite{ZCOO}, $3.013\cdot10^{-5}$, and so does the change of sign near $0.862$. The other change of sign is near $a/M=0.20$; its existence was seen in \cite{McM}. In \eqref{Kaxis} there is strong cancellation: at $a/M=0.8$ the two terms are $5.556\cdot10^{-4}$ and $5.255\cdot10^{-4}$. The law of Theorem \ref{T3} is approached slowly: at $a/M=0.99$ it gives $-9.6\cdot10^{-9}M^{-4}$. Two independent programs give $C_0=-1.0852\cdot10^{-4}$, and $(a^7K/M^3-C_0)M/a$ is between $5.3\cdot10^{-4}$ and $5.6\cdot10^{-4}$ for $0.1\le a/M\le0.2$.
+
+\section{Search for earlier work}\label{search}
+On 30 December 2026 we looked for earlier proofs of the statements above. We read, in whole or in the relevant parts, \cite{ZCOO,McM,ZO,HaK,Ger,ACZO}. We went through the titles that INSPIRE lists as citing \cite{ZCOO}, \cite{HaK} and \cite{McM}, the titles of the arXiv listings gr-qc and math-ph of August to December 2026, a query to zbMATH, and a query to the public repository OpenRSI-Foundation/physics-commons. We found no proof of convergence, no closed form \eqref{closed}, no statement on analyticity in $a$ and no rate for $a\to0$. In \cite{ACZO} a formula for the tail of $\ev{\Phi^2}$ at the inner horizon is derived, and convergence is observed numerically. A preprint of July 2026 \cite{JJ} treats the leading quantum stress near the singularity of a Schwarzschild hole, which is related to the limit in Theorem \ref{T5}; we know only its abstract. \emph{Not searched:} Zenodo, HAL, hexagonmath.org, Semantic Scholar, doctoral theses, and the arXiv listings before August 2026. If you know earlier work, please open an issue in the repository, and it will be credited.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. The proofs are not formalized in a proof assistant, and nobody outside the project has checked them.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{ACZO} M.~Alberti, N.~Zilberman, M.~Casals, A.~C.~Ottewill, Quantum fluxes and $\langle\hat\Phi^2\rangle$ for a non-minimally coupled scalar field: ringdown and tail on approaching the polar Kerr inner horizon, arXiv:2606.27859.
+\bibitem{P} A.~Canli, The quantum energy flux at the Cauchy horizon of a Reissner--Nordstr\"om--de Sitter black hole: sign near extremality and non-vanishing for almost all parameters, preprint, version 1.1, 2026, \url{https://github.com/arhancanli/quantavane-quantum-cauchy-horizon}.
+\bibitem{KdS} A.~Canli, The quantum stress tensor at the inner horizon of Kerr--de Sitter black holes: the leading coefficient as a convergent sum, and where it does not vanish, preprint, version 1.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-kerr-de-sitter-inner-horizon}.
+\bibitem{CPT} M.~Casals, L.~Pisani, P.~Taylor, Massive quantum divergence on the Cauchy horizon of a black hole, arXiv:2609.10755.
+\bibitem{Ger} C.~G\'erard, The Hartle--Hawking--Israel state on spacetimes with stationary bifurcate Killing horizons, arXiv:1806.07645v2 (2021).
+\bibitem{HaK} D.~H\"afner, C.~K.~M.~Klein, The Unruh state for bosonic Teukolsky fields on subextreme Kerr spacetimes, arXiv:2602.09796v1 (2026).
+\bibitem{HK} P.~Hintz, C.~K.~M.~Klein, Universality of the quantum energy flux at the inner horizon of asymptotically de Sitter black holes, Class.\ Quantum Grav.\ 41 (2024) 075006, arXiv:2310.19655.
+\bibitem{HWZ} S.~Hollands, R.~M.~Wald, J.~Zahn, Quantum instability of the Cauchy horizon in Reissner--Nordstr\"om--deSitter spacetime, Class.\ Quantum Grav.\ 37 (2020) 115009, arXiv:1912.06047.
+\bibitem{JJ} S.~Jiang, J.~Jiang, Universal leading quantum stress near the Schwarzschild singularity, arXiv:2607.04386.
+\bibitem{McM} T.~McMaken, Backreaction from quantum fluxes at the Kerr inner horizon, Phys.\ Rev.\ D 110 (2024) 045019, arXiv:2405.13221.
+
+\bibitem{MH2} T.~McMaken, A.~J.~S.~Hamilton, Hawking radiation inside a rotating black hole, Phys.\ Rev.\ D 109 (2024) 065023.
+\bibitem{Mil} P.~Millet, Optimal decay for solutions of the Teukolsky equation on the Kerr metric for the full subextremal range $|a|<M$, arXiv:2302.06946.
+\bibitem{Olv} F.~W.~J.~Olver, Asymptotics and Special Functions, Academic Press, 1974.
+\bibitem{Olv75} F.~W.~J.~Olver, Second-order linear differential equations with two turning points, Phil.\ Trans.\ R.\ Soc.\ Lond.\ A 278 (1975) 137--174.
+\bibitem{ZCOO} N.~Zilberman, M.~Casals, A.~Ori, A.~C.~Ottewill, Quantum fluxes at the inner horizon of a spinning black hole, Phys.\ Rev.\ Lett.\ 129 (2022) 261102, arXiv:2203.08502.
+\bibitem{ZO} N.~Zilberman, A.~Ori, Quantum fluxes at the inner horizon of a near-extremal spherical charged black hole, Phys.\ Rev.\ D 104 (2021) 024066, arXiv:2105.06521.
+\end{thebibliography}
+\end{document}

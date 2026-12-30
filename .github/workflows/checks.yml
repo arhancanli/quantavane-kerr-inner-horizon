@@ -1,0 +1,70 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, with the expected words and without the word NOT,
+# and stops if the program ends with an error or if the word FAILED occurs. The last job adds the proved bounds; it runs only if all parts are proved.
+jobs:
+  parts:
+    name: certificate, ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [tail, small, outer, panels-a, panels-b, panels-c, panels-d, panels-e]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.4 scipy==1.18.1 python-flint==0.9.0
+      - run: ./run_and_check.sh "PROVED" python3 certificate.py ${{ matrix.part }}
+  sum:
+    name: certificate, sum of the parts
+    needs: parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.4 scipy==1.18.1 python-flint==0.9.0
+      - run: ./run_and_check.sh "NEGATIVE: PROVED" python3 certificate.py add
+  checks:
+    name: ${{ matrix.cmd }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: [certificate.py controls, check_kerr.py formulas, check_kerr.py spin08, check_kerr.py ends]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.4 scipy==1.18.1 python-flint==0.9.0
+      - run: ./run_and_check.sh "ALL AS EXPECTED" python3 ${{ matrix.cmd }}
